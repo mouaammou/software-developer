@@ -50,6 +50,22 @@ body {
   border-radius: 2px;
 }
 
+/* soft brand wash sitting under the hero grid — stops the pattern from
+   reading as a flat wireframe, without competing with the headline */
+@utility hero-glow {
+  background-image:
+    radial-gradient(
+      55% 45% at 12% 8%,
+      color-mix(in oklab, var(--accent-2) 24%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 42% at 88% 6%,
+      color-mix(in oklab, var(--accent) 16%, transparent),
+      transparent 70%
+    );
+}
+
 /* horizontal carousels scroll by button, arrow key and swipe — the
    scrollbar itself would only add noise */
 @utility no-scrollbar {

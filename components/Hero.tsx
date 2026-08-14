@@ -2,15 +2,18 @@ import Image from "next/image";
 import { ArrowRight, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import { site, mailto } from "./site.data";
+import HeroBackdrop from "./HeroBackdrop";
 
 export default function Hero() {
   return (
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="mx-auto max-w-6xl px-6 pt-28 pb-20 sm:pt-36 sm:pb-24"
+      className="relative isolate overflow-hidden px-6 pt-28 pb-20 sm:pt-36 sm:pb-24"
     >
-      <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <HeroBackdrop />
+
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         {/* portrait — left on every breakpoint */}
         <div className="relative mx-auto w-full max-w-[300px] lg:max-w-none">
           <svg
