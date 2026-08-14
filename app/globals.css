@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  /* Light theme — airy, off-white canvas with near-black ink */
+  --bg: #f7f7f5;
+  --bg-elevated: #ffffff;
+  --bg-elevated-2: #edecea;
+  --ink: #1a1a1a;
+  --muted: #6b6862;
+  --muted-dim: #a5a19a;
+  --line: #e4e2dd;
+  --accent: #d9450c;
+  --accent-2: #c6ff3d;
+  --font-body: var(--font-satoshi), "Satoshi", -apple-system, sans-serif;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-elevated-2: var(--bg-elevated-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-muted-dim: var(--muted-dim);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --font-sans: var(--font-body);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* keep anchored sections clear of the fixed nav */
+  scroll-padding-top: 6.5rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* horizontal carousels scroll by button, arrow key and swipe — the
+   scrollbar itself would only add noise */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
