@@ -11,10 +11,8 @@ export const site = {
   email: "mouadouaammou@gmail.com",
   phone: "+212 682 833 677",
 
-  /** TODO: e.g. https://github.com/mouadouaammou */
-  github: "https://github.com/",
-  /** TODO: e.g. https://www.linkedin.com/in/mouad-ouaammou */
-  linkedin: "https://linkedin.com/",
+  github: "https://github.com/mouaammou/",
+  linkedin: "https://www.linkedin.com/in/mouad-ouaammou-36a7b8175/",
   /**
    * TODO: replace with your real Google Meet room, e.g.
    * https://meet.google.com/abc-defg-hij

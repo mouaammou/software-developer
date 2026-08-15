@@ -9,15 +9,15 @@ import type {
 } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
+type Screenshot = { src: string; alt: string };
+
 type ProjectLightboxProps = {
   open: boolean;
   onClose: () => void;
-  images: string[];
+  screenshots: Screenshot[];
   title: string;
-  /** short label under the title, e.g. "HTTP/1.1 Web Server" */
+  /** short label under the title, e.g. the project tagline */
   subtitle?: string;
-  /** project accent colour, used for the active thumbnail ring */
-  hue: string;
 };
 
 const SWIPE_THRESHOLD = 60;
@@ -26,10 +26,9 @@ const EXIT_MS = 220;
 export default function ProjectLightbox({
   open,
   onClose,
-  images,
+  screenshots,
   title,
   subtitle,
-  hue,
 }: ProjectLightboxProps) {
   const [index, setIndex] = useState(0);
 
@@ -66,7 +65,7 @@ export default function ProjectLightbox({
     }
   }
 
-  const count = images.length;
+  const count = screenshots.length;
   const atStart = index === 0;
   const atEnd = index === count - 1;
 
@@ -229,8 +228,8 @@ export default function ProjectLightbox({
         {/* header */}
         <div className="flex shrink-0 items-center gap-4 border-b border-line px-5 py-4 sm:px-6">
           <span
-            className="h-8 w-1 shrink-0 rounded-full"
-            style={{ backgroundColor: hue }}
+            aria-hidden="true"
+            className="h-8 w-1 shrink-0 rounded-full bg-accent"
           />
           <div className="min-w-0 flex-1">
             <h2 className="truncate text-base font-bold tracking-tight text-ink sm:text-lg">
@@ -266,15 +265,15 @@ export default function ProjectLightbox({
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
           >
-            {images.map((src, i) => (
+            {screenshots.map((shot, i) => (
               <div
-                key={src}
+                key={shot.src}
                 className="relative h-full w-full shrink-0 sm:aspect-video sm:h-auto"
                 aria-hidden={i !== index}
               >
                 <Image
-                  src={src}
-                  alt={`${title} — screenshot ${i + 1} of ${count}`}
+                  src={shot.src}
+                  alt={shot.alt}
                   fill
                   draggable={false}
                   /* contain, not cover: never crop a UI screenshot */
@@ -322,26 +321,23 @@ export default function ProjectLightbox({
         {count > 1 && (
           <div className="shrink-0 border-t border-line px-4 py-3 sm:px-6">
             <div className="flex gap-2 overflow-x-auto pb-1">
-              {images.map((src, i) => {
+              {screenshots.map((shot, i) => {
                 const isCurrent = i === index;
                 return (
                   <button
-                    key={src}
+                    key={shot.src}
                     type="button"
                     onClick={() => goTo(i)}
                     aria-label={`Show screenshot ${i + 1}`}
                     aria-current={isCurrent}
                     className={`relative h-12 w-20 shrink-0 overflow-hidden rounded-lg border transition-opacity duration-200 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none sm:h-14 sm:w-24 ${
                       isCurrent
-                        ? "border-transparent opacity-100"
+                        ? "border-transparent opacity-100 ring-2 ring-accent"
                         : "border-line opacity-45 hover:opacity-80"
                     }`}
-                    style={
-                      isCurrent ? { boxShadow: `0 0 0 2px ${hue}` } : undefined
-                    }
                   >
                     <Image
-                      src={src}
+                      src={shot.src}
                       alt=""
                       fill
                       draggable={false}

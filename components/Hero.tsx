@@ -32,13 +32,13 @@ export default function Hero() {
           </svg>
 
           <Image
-            src="/mouad.jpeg"
+            src="/Photo-2.jpeg"
             alt={`Portrait of ${site.name}`}
-            width={640}
-            height={800}
+            width={1000}
+            height={1800}
             priority
-            sizes="(min-width: 1024px) 420px, 300px"
-            className="aspect-[4/5] w-full rounded-[24px] border border-line object-cover object-top shadow-[0_20px_60px_rgba(26,26,26,0.10)]"
+            // sizes="(min-width: 1024px) 420px, 300px"
+            className="aspect-[4/5] w-full rounded-[24px] border border-line object-cover object-[55%] shadow-[0_20px_60px_rgba(26,26,26,0.10)]"
           />
 
           <p className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-line bg-bg/90 px-3 py-1.5 text-xs font-semibold text-ink backdrop-blur-sm">

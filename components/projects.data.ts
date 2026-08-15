@@ -1,81 +1,133 @@
 export type Project = {
-  index: string;
+  id: number;
+  slug: string;
   title: string;
-  type: string;
-  /** one short line — the card is meant to be read at a glance */
+  tagline: string;
+  role: string;
   description: string;
-  /** shown as chips under the description */
-  tech: string[];
-  year: string;
-  /** project accent colour — used for bars, rings and tiles */
-  hue: string;
-  /** folder name under /public/projects */
-  folder: string;
-  imageCount: number;
-  /** TODO: add when a deployment is public — the button hides itself otherwise */
-  liveUrl?: string;
-  /** TODO: add the repository URL — the button hides itself otherwise */
-  repoUrl?: string;
+  /**
+   * Stack shown as chips on the card. Optional — a project without it simply
+   * renders no chip row, so entries can be filled in over time.
+   */
+  tech?: string[];
+  thumbnailImage: string;
+  screenshots: { src: string; alt: string }[];
+  website: string | null;
 };
 
 export const projects: Project[] = [
   {
-    index: "01",
-    title: "School Management Platform",
-    type: "Client delivery — Exchange Lab",
+    id: 1,
+    slug: "Fully intergrated landing page",
+    title: "Landing page — Exchange Lab",
+    tagline: "Full-stack platform for education management",
+    role: "Full Stack Developer",
     description:
-      "A school management platform delivered end to end, with role-based interfaces for students, teachers and admins, plus reporting dashboards used daily.",
-    tech: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Moodle API"],
-    year: "2025",
-    hue: "#d9450c",
-    folder: "project-1",
-    imageCount: 6,
+      "Worked in a 2-person team to design and build a multi-page web application for Exchange Lab. My contributions included UI polish, responsive design, and page development. The application features a landing page, test page, and registration page, all optimized for a smooth user experience across devices, and was implemented in two languages: Arabic and French",
+    // TODO: add `tech` — the stack isn't named in the description, so the chip
+    // row is skipped for this project until you fill it in.
+    thumbnailImage: "/projects/project-1/background.png",
+    screenshots: [
+      { src: "/projects/project-1/1.png", alt: "Game interface" },
+      { src: "/projects/project-1/2.png", alt: "Chat system" },
+      { src: "/projects/project-1/3.png", alt: "Chat system" },
+      { src: "/projects/project-1/4.png", alt: "Chat system" },
+      { src: "/projects/project-1/5.png", alt: "Chat system" },
+      { src: "/projects/project-1/6.png", alt: "Chat system" },
+    ],
+    website: "https://www.xchangelab.info/fr",
   },
   {
-    index: "02",
-    title: "ft_transcendence",
-    type: "Real-time multiplayer platform",
+    id: 2,
+    slug: "ft-transcendence",
+    title: "FT_Transcendence",
+    tagline: "Real-time multiplayer Pong game with authentication & chat",
+    role: "Full Stack Developer",
     description:
-      "A multiplayer game platform with live chat and friends, low-latency state sync over WebSockets, OAuth 2.0 with 2FA, fully containerised.",
-    tech: ["TypeScript", "WebSockets", "PostgreSQL", "Docker"],
-    year: "2025",
-    hue: "#c6ff3d",
-    folder: "project-2",
-    imageCount: 7,
+      "A real-time multiplayer Pong game featuring authentication, friend management, chat rooms, and live game sessions. Built following 1337's peer-learning methodologies with focus on real-time communication and clean architecture.",
+    // TODO: add `tech` — e.g. the framework, realtime layer and database used.
+    thumbnailImage: "/projects/project-2/background.png",
+    screenshots: [
+      { src: "/projects/project-2/1.png", alt: "Game interface" },
+      { src: "/projects/project-2/2.png", alt: "Chat system" },
+      { src: "/projects/project-2/3.png", alt: "Chat system" },
+      { src: "/projects/project-2/4.png", alt: "Chat system" },
+      { src: "/projects/project-2/5.png", alt: "Chat system" },
+      { src: "/projects/project-2/6.png", alt: "Chat system" },
+      { src: "/projects/project-2/7.png", alt: "Chat system" },
+    ],
+    website: "https://github.com/mouaammou/ft_transcendence",
   },
   {
-    index: "03",
-    title: "Webserv",
-    type: "HTTP/1.1 web server",
+    id: 4,
+    slug: "Exchange-lab-dashboard",
+    title: "Exchange lab — Dashboard",
+    tagline: "school management system",
+    role: "Full stack Developer",
     description:
-      "An HTTP/1.1 server written from scratch — non-blocking I/O with epoll, request parsing, routing, static files and CGI execution.",
-    tech: ["C++", "Linux sockets", "epoll", "CGI"],
-    year: "2024",
-    hue: "#d9450c",
-    folder: "project-3",
-    imageCount: 6,
+      "Developed a complete school management system (Next.js + Supabase) including dashboards, role-based access, and attendance tooling. Integrated the Moodle API to automate course assignment and student registration. Built responsive landing pages and UI components following modern design practices. Implemented real-time statistics dashboards using Supabase.",
+    tech: ["Next.js", "Supabase", "Moodle API", "TypeScript"],
+    thumbnailImage: "/projects/project-4/background.png",
+    screenshots: [
+      { src: "/projects/project-4/1.png", alt: "Game interface" },
+      { src: "/projects/project-4/2.png", alt: "Chat system" },
+      { src: "/projects/project-4/3.png", alt: "Chat system" },
+      { src: "/projects/project-4/4.png", alt: "Chat system" },
+      { src: "/projects/project-4/5.png", alt: "Chat system" },
+      { src: "/projects/project-4/6.png", alt: "Chat system" },
+    ],
+    website: null,
   },
   {
-    index: "04",
-    title: "Inception",
-    type: "Container infrastructure",
+    id: 3,
+    slug: "Nassme App landing page",
+    title: "Nassem user friendly landing page",
+    tagline: "Nextjs customized landing page",
+    role: "Front-end Stack Developer",
     description:
-      "A multi-container infrastructure from custom Dockerfiles — isolated services, persistent volumes and an NGINX reverse proxy over TLS.",
-    tech: ["Docker", "Docker Compose", "NGINX", "MariaDB"],
-    year: "2024",
-    hue: "#c6ff3d",
-    folder: "project-4",
-    imageCount: 6,
+      "Build a full customize landing page for Nassem application, with other important components , contact us, applications features, following the nextjs best practice, and optimizing SEO",
+    tech: ["Next.js", "SEO"],
+    thumbnailImage: "/projects/project-3/background.png",
+    screenshots: [
+      { src: "/projects/project-3/1.png", alt: "Game interface" },
+      { src: "/projects/project-3/2.png", alt: "Chat system" },
+      { src: "/projects/project-3/3.png", alt: "Chat system" },
+      { src: "/projects/project-3/4.png", alt: "Chat system" },
+      { src: "/projects/project-3/5.png", alt: "Chat system" },
+      { src: "/projects/project-3/6.png", alt: "Chat system" },
+    ],
+    website: "https://nassem.vercel.app/",
+  },
+  {
+    id: 5,
+    slug: "Ai-agent",
+    title: "AI Agent Theme Generator",
+    tagline: "AI-powered agent for dynamic theme generation",
+    role: "Full Stack Developer",
+    description:
+      "Developed an AI-powered agent using Next.js, Supabase, V0 API, and Gemini API. Implemented secure authentication, subscription logic, automated billing triggers, and real-time usage tracking for theme generation.",
+    tech: ["Next.js", "Supabase", "Gemini API", "v0 API"],
+    thumbnailImage: "/projects/project-5/background.png",
+    screenshots: [
+      { src: "/projects/project-5/1.png", alt: "Game interface" },
+      { src: "/projects/project-5/3.png", alt: "Chat system" },
+      { src: "/projects/project-5/4.png", alt: "Chat system" },
+      { src: "/projects/project-5/5.png", alt: "Chat system" },
+      { src: "/projects/project-5/6.png", alt: "Chat system" },
+      { src: "/projects/project-5/7.png", alt: "Chat system" },
+    ],
+    website: "https://www.codro.dev/",
   },
 ];
 
-export function projectImages(project: Project): string[] {
-  return Array.from(
-    { length: project.imageCount },
-    (_, i) => `/projects/${project.folder}/${i + 1}.png`
-  );
+export function getProjectBySlug(slug: string) {
+  return projects.find((p) => p.slug === slug);
 }
 
-export function projectCover(project: Project): string {
-  return `/projects/${project.folder}/1.png`;
+/**
+ * A few projects link to source rather than a deployment — the card labels
+ * and icons the action accordingly instead of promising a live site.
+ */
+export function isRepositoryUrl(url: string) {
+  return url.includes("github.com");
 }

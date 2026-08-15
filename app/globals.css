@@ -25,29 +25,40 @@
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
   --font-sans: var(--font-body);
+
+  /* the one elevation step in the system: a card lifting under the cursor.
+     Tinted with --ink rather than pure black so it stays warm on the
+     off-white canvas instead of reading as grey haze. */
+  --shadow-card: 0 18px 40px -24px color-mix(in oklab, var(--ink) 40%, transparent);
 }
 
-html {
-  scroll-behavior: smooth;
-  /* keep anchored sections clear of the fixed nav */
-  scroll-padding-top: 6.5rem;
-}
+/* Base element styles live in @layer base so that a utility class can still
+   override them — unlayered CSS outranks every Tailwind layer, which would
+   otherwise make `focus-visible:outline-none` (used by controls that supply
+   their own inset ring) silently do nothing. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* keep anchored sections clear of the fixed nav */
+    scroll-padding-top: 6.5rem;
+  }
 
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-}
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+  }
 
-::selection {
-  background: var(--accent);
-  color: #ffffff;
-}
+  ::selection {
+    background: var(--accent);
+    color: #ffffff;
+  }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 2px;
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
 }
 
 /* soft brand wash sitting under the hero grid — stops the pattern from
