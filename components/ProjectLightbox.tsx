@@ -53,14 +53,19 @@ export default function ProjectLightbox({
   // Open/close state transitions are adjusted during render (not in an
   // effect) to avoid cascading re-renders: opening mounts the dialog and
   // resets to the first shot; closing starts the exit transition. The
-  // effect below only handles the async halves (enter frame, unmount).
+  // effects below only handle the async halves (enter frames, unmount).
+  //
+  // Each setter is guarded by a value check. A setState whose value already
+  // matches skips the re-render but is still parked in the hook's update
+  // queue and replayed on the next render — a stale no-op like that is
+  // exactly what used to tear the dialog down again right after it opened.
   const [prevOpen, setPrevOpen] = useState(open);
   if (open !== prevOpen) {
     setPrevOpen(open);
     if (open) {
-      setIndex(0);
-      setInDom(true);
-    } else {
+      if (index !== 0) setIndex(0);
+      if (!inDom) setInDom(true);
+    } else if (shown) {
       setShown(false);
     }
   }
@@ -74,16 +79,35 @@ export default function ProjectLightbox({
     [count]
   );
 
-  /* ————— async halves of the open/close transitions ————— */
+  /* ————— enter: flip `shown` once the closed state has been painted ————— */
   useEffect(() => {
-    if (open) {
-      restoreFocusTo.current = document.activeElement as HTMLElement | null;
-      const raf = requestAnimationFrame(() => setShown(true));
-      return () => cancelAnimationFrame(raf);
-    }
+    if (!open) return;
+    restoreFocusTo.current = document.activeElement as HTMLElement | null;
+
+    // Two frames, not one. React can flush this effect before the browser
+    // has painted the just-mounted closed state, and flipping `shown` in
+    // the very next frame would then skip the transition entirely — the
+    // modal would pop in. The second frame guarantees a painted "from".
+    let inner = 0;
+    const outer = requestAnimationFrame(() => {
+      inner = requestAnimationFrame(() => setShown(true));
+    });
+    return () => {
+      cancelAnimationFrame(outer);
+      cancelAnimationFrame(inner);
+    };
+  }, [open]);
+
+  /* ————— exit: unmount once the closing transition has played ————— */
+  useEffect(() => {
+    // Only ever arm this while the dialog is actually mounted. Arming it on
+    // mount (when the modal has never been opened) queues a setInDom(false)
+    // that React replays on a later render, unmounting the dialog a frame
+    // after it opens and wedging `open` true so nothing opens again.
+    if (open || !inDom) return;
     const timer = setTimeout(() => setInDom(false), EXIT_MS);
     return () => clearTimeout(timer);
-  }, [open]);
+  }, [open, inDom]);
 
   /* ————— lock the page behind the modal ————— */
   useEffect(() => {
@@ -340,6 +364,7 @@ export default function ProjectLightbox({
                       src={shot.src}
                       alt=""
                       fill
+                      loading={Math.abs(i - index) <= 1 ? "eager" : "lazy"}
                       draggable={false}
                       className="object-cover"
                       sizes="96px"
