@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowUpRight, GitBranch, Sparkles } from "lucide-react";
+import { GitBranch, Sparkles } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 
 /**
@@ -260,6 +260,13 @@ const legend: { tone: Tone; label: string }[] = [
   { tone: "muted", label: "Supporting projects" },
 ];
 
+/** Rings in order, for the phone-width list. */
+const rings = ([0, 1, 2, 3, 4] as const).map((ring) => ({
+  ring,
+  label: ring === 0 ? "Core" : `Orbit ${ring}`,
+  nodes: nodes.filter((node) => node.ring === ring),
+}));
+
 const toneClasses: Record<Tone, string> = {
   primary: "border-black/10 bg-accent text-white",
   secondary: "border-black/10 bg-accent-2 text-ink",
@@ -341,7 +348,38 @@ export default function HolyGraph() {
             </span>
           </div>
 
-          <div className="relative aspect-square w-full bg-[radial-gradient(circle_at_center,rgba(26,26,26,0.03),transparent_60%)]">
+          {/* ————— phones: the orbit canvas is too small to label its
+              nodes legibly, so the same rings read as a list instead ————— */}
+          <div className="space-y-5 p-5 sm:hidden">
+            {rings.map(({ ring, label, nodes: ringNodes }) => (
+              <div key={ring}>
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-dim">
+                  {label}
+                </p>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {ringNodes.map((node) => {
+                    const isActive = node.id === activeId;
+                    return (
+                      <li key={node.id}>
+                        <button
+                          type="button"
+                          onClick={() => setActiveId(node.id)}
+                          aria-pressed={isActive}
+                          className={`min-h-9 rounded-full border px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide transition-[box-shadow,opacity] duration-200 ${
+                            toneClasses[node.tone]
+                          } ${isActive ? "ring-4 ring-accent/25" : "opacity-80"}`}
+                        >
+                          {node.name}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="relative hidden aspect-square w-full sm:block bg-[radial-gradient(circle_at_center,rgba(26,26,26,0.03),transparent_60%)]">
             {/* subtle grid */}
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(26,26,26,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(26,26,26,0.035)_1px,transparent_1px)] bg-size-[36px_36px]" />
 
@@ -363,7 +401,7 @@ export default function HolyGraph() {
                     fill="none"
                     stroke={
                       isActiveRing
-                        ? "rgba(217,69,12,0.5)"
+                        ? "rgba(204,65,11,0.5)"
                         : "rgba(26,26,26,0.12)"
                     }
                     strokeWidth={isActiveRing ? 0.5 : 0.25}
@@ -405,7 +443,7 @@ export default function HolyGraph() {
                       className={`absolute inset-0 rounded-full blur-xl transition-opacity duration-300 ${
                         isActive ? "opacity-70" : "opacity-0"
                       }`}
-                      style={{ backgroundColor: "rgba(217,69,12,0.35)" }}
+                      style={{ backgroundColor: "rgba(204,65,11,0.35)" }}
                     />
                     <span
                       className={`relative flex h-full w-full items-center justify-center rounded-full border px-1 text-center text-[8px] font-black uppercase leading-[1.1] tracking-wide shadow-[0_0_0_1px_rgba(26,26,26,0.05),0_10px_20px_rgba(26,26,26,0.10)] transition-all duration-300 sm:text-[10px] lg:text-[11px] ${
@@ -425,6 +463,21 @@ export default function HolyGraph() {
               })}
             </div>
           </div>
+
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 border-t border-line px-5 py-4 sm:px-6">
+            {legend.map(({ tone, label }) => (
+              <li
+                key={tone}
+                className="inline-flex items-center gap-2 text-xs font-medium text-muted"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-3 w-3 rounded-full border ${toneClasses[tone]}`}
+                />
+                {label}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

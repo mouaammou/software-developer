@@ -305,9 +305,7 @@ export default function ProjectLightbox({
                   /* the stage is never wider than the 6xl dialog, so cap
                      what next/image serves instead of shipping originals */
                   sizes="(min-width: 1152px) 1152px, 100vw"
-                  // quality={70}
                   loading={Math.abs(i - index) <= 1 ? "eager" : "lazy"}
-                  // priority={i === 0}
                 />
               </div>
             ))}

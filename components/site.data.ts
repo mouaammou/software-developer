@@ -2,7 +2,7 @@
  * Single source of truth for identity + contact details.
  * Every section reads from here, so a link is only ever changed once.
  *
- * TODO: replace the three placeholder URLs below with your real ones.
+ * TODO: set `meetingUrl` once you have a real booking or call link.
  */
 export const site = {
   name: "Mouad Ouaammou",
@@ -14,14 +14,12 @@ export const site = {
   github: "https://github.com/mouaammou/",
   linkedin: "https://www.linkedin.com/in/mouad-ouaammou-36a7b8175/",
   /**
-   * TODO: replace with your real Google Meet room, e.g.
-   * https://meet.google.com/abc-defg-hij
-   * A "New meeting" > "Get a meeting link to share" in Google Calendar
-   * or Google Meet gives you a reusable link — it's not booking a slot,
-   * it just opens the call, so pair it with a message asking people to
-   * suggest a time by email first.
+   * Link for the "Book a call" button in Contact, e.g. a Cal.com page or a
+   * reusable Google Meet room (https://meet.google.com/abc-defg-hij).
+   * While this is null the call button is hidden and email is the primary
+   * action, so the page never links to a placeholder.
    */
-  googleMeet: "https://meet.google.com/",
+  meetingUrl: null as string | null,
 
   /** Used for metadata only. */
   url: "https://mouadouaammou.com",

@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import OrbitMark from "./OrbitMark";
 
+/* `short` is shown below `sm`: four full labels plus the logo don't fit a
+   phone-width pill without wrapping onto two lines. */
 const links = [
-  { id: "work", label: "Work" },
-  { id: "curriculum", label: "Curriculum" },
-  { id: "holy-graph", label: "Holy Graph" },
-  { id: "contact", label: "Contact" },
+  { id: "work", label: "Work", short: "Work" },
+  { id: "curriculum", label: "Curriculum", short: "Journey" },
+  { id: "holy-graph", label: "Holy Graph", short: "Graph" },
+  { id: "contact", label: "Contact", short: "Contact" },
 ];
 
 export default function Nav() {
@@ -48,20 +50,21 @@ export default function Nav() {
 
       <nav aria-label="Primary">
         <ul className="flex items-center gap-0.5 rounded-full border border-line bg-bg-elevated/85 p-1 backdrop-blur-md shadow-[0_8px_30px_rgba(26,26,26,0.10)]">
-          {links.map(({ id, label }) => {
+          {links.map(({ id, label, short }) => {
             const isActive = active === id;
             return (
               <li key={id}>
                 <a
                   href={`#${id}`}
                   aria-current={isActive ? "true" : undefined}
-                  className={`block rounded-full px-3 py-2 text-[13px] font-medium transition-colors duration-200 sm:px-4 sm:text-sm ${
+                  className={`block whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-medium transition-colors duration-200 sm:px-4 sm:text-sm ${
                     isActive
                       ? "bg-ink text-white"
                       : "text-muted hover:text-ink"
                   }`}
                 >
-                  {label}
+                  <span className="sm:hidden">{short}</span>
+                  <span className="hidden sm:inline">{label}</span>
                 </a>
               </li>
             );

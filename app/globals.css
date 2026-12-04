@@ -7,9 +7,14 @@
   --bg-elevated-2: #edecea;
   --ink: #1a1a1a;
   --muted: #6b6862;
-  --muted-dim: #a5a19a;
+  /* muted-dim and accent are tuned to the lightest / brightest values that
+     still clear WCAG AA (4.5:1) as small text on --bg and white */
+  --muted-dim: #75716b;
   --line: #e4e2dd;
-  --accent: #d9450c;
+  --accent: #cc410b;
+  /* stroke for the outlined second line of display headings — large text,
+     so it needs 3:1 against --bg */
+  --outline: #928f88;
   --accent-2: #c6ff3d;
   --font-body: var(--font-satoshi), "Satoshi", -apple-system, sans-serif;
 }

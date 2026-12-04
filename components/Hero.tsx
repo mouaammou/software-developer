@@ -32,13 +32,14 @@ export default function Hero() {
           </svg>
 
           <Image
-            src="/Photo-2.jpeg"
+            src="/portrait.webp"
             alt={`Portrait of ${site.name}`}
-            width={1000}
-            height={1800}
-            priority
-            // sizes="(min-width: 1024px) 420px, 300px"
-            className="aspect-[4/5] w-full rounded-[24px] border border-line object-cover object-[55%] shadow-[0_20px_60px_rgba(26,26,26,0.10)]"
+            width={864}
+            height={1080}
+            preload
+            // the slot is ~420px in the lg two-column layout, ≤300px below it
+            sizes="(min-width: 1024px) 420px, 300px"
+            className="aspect-[4/5] w-full rounded-[24px] border border-line object-cover shadow-[0_20px_60px_rgba(26,26,26,0.10)]"
           />
 
           <p className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-line bg-bg/90 px-3 py-1.5 text-xs font-semibold text-ink backdrop-blur-sm">
@@ -60,7 +61,7 @@ export default function Hero() {
             className="mt-3 text-[clamp(3rem,9vw,6.5rem)] font-black uppercase leading-[0.88] tracking-tight"
           >
             <span className="block text-ink">Software</span>
-            <span className="block text-transparent [-webkit-text-stroke:1.5px_#b7b3aa]">
+            <span className="block text-transparent [-webkit-text-stroke:1.5px_var(--outline)]">
               Engineer
             </span>
           </h1>
