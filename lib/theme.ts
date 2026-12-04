@@ -1,9 +1,14 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { STORAGE_KEY } from "./theme-script";
 
 export type Theme = "light" | "dark";
+
+/** Browser toolbar colours, matching --bg in globals.css. */
+const barColor: Record<Theme, string> = { light: "#f7f7f5", dark: "#121211" };
+
+const darkQuery = "(prefers-color-scheme: dark)";
 
 /** The <html> class is the source of truth; subscribe to its changes. */
 function subscribe(onChange: () => void) {
@@ -32,8 +37,31 @@ export function useTheme() {
   );
 }
 
-export function setTheme(theme: Theme) {
+function storedTheme(): Theme | null {
+  try {
+    const value = localStorage.getItem(STORAGE_KEY);
+    return value === "dark" || value === "light" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Point every theme-color meta at the page's actual theme, not the OS's. */
+function syncBarColor(theme: Theme) {
+  document
+    .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+    .forEach((meta) => {
+      meta.content = barColor[theme];
+    });
+}
+
+function apply(theme: Theme) {
   document.documentElement.classList.toggle("dark", theme === "dark");
+  syncBarColor(theme);
+}
+
+export function setTheme(theme: Theme) {
+  apply(theme);
   try {
     localStorage.setItem(STORAGE_KEY, theme);
   } catch {
@@ -43,4 +71,20 @@ export function setTheme(theme: Theme) {
 
 export function toggleTheme() {
   setTheme(getSnapshot() === "dark" ? "light" : "dark");
+}
+
+/**
+ * Mount once: aligns the toolbar colour with the theme the inline script
+ * chose, and keeps following the OS while the visitor hasn't picked one.
+ */
+export function useThemeSync() {
+  useEffect(() => {
+    syncBarColor(getSnapshot());
+    const media = window.matchMedia(darkQuery);
+    const onChange = () => {
+      if (!storedTheme()) apply(media.matches ? "dark" : "light");
+    };
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
 }

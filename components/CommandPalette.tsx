@@ -135,6 +135,7 @@ export default function CommandPalette() {
             .writeText(site.email)
             .then(() => setNotice(`${site.email} copied to the clipboard`))
             .catch(() => {
+              setNotice("Couldn't copy: opening your mail app");
               window.location.href = mailto;
             });
         },
@@ -193,6 +194,17 @@ export default function CommandPalette() {
   }, [commands, query]);
 
   const current = Math.min(active, Math.max(results.length - 1, 0));
+
+  /* consecutive runs of one group; `i` stays the flat index for arrowing */
+  const groups = useMemo(() => {
+    const out: { group: Command["group"]; items: { command: Command; i: number }[] }[] = [];
+    results.forEach((command, i) => {
+      const last = out[out.length - 1];
+      if (last?.group === command.group) last.items.push({ command, i });
+      else out.push({ group: command.group, items: [{ command, i }] });
+    });
+    return out;
+  }, [results]);
 
   function runCommand(command: Command) {
     // copying keeps the palette open so the confirmation can be read
@@ -256,59 +268,65 @@ export default function CommandPalette() {
         </kbd>
       </div>
 
-      <ul
+      <div
         id={listId}
         role="listbox"
         aria-label="Results"
         className="max-h-[min(24rem,60vh)] overflow-y-auto p-2"
       >
         {results.length === 0 && (
-          <li className="px-3 py-8 text-center text-sm text-muted">
+          <p className="px-3 py-8 text-center text-sm text-muted">
             Nothing matches “{query}”.
-          </li>
+          </p>
         )}
-        {results.map((command, i) => {
-          const Icon = command.icon;
-          const showGroup = i === 0 || results[i - 1].group !== command.group;
-          const isActive = i === current;
-          return (
-            <li key={command.id} role="presentation">
-              {showGroup && (
-                <p
-                  role="presentation"
-                  className="px-3 pt-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-dim"
+        {/* one role="group" per heading, so the heading is announced as the
+            options' group label (results stay in group order) */}
+        {groups.map(({ group, items }) => (
+          <div
+            key={group}
+            role="group"
+            aria-labelledby={`${listId}-group-${group.replace(/\s+/g, "-")}`}
+          >
+            <p
+              id={`${listId}-group-${group.replace(/\s+/g, "-")}`}
+              className="px-3 pt-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-dim"
+            >
+              {group}
+            </p>
+            {items.map(({ command, i }) => {
+              const Icon = command.icon;
+              const isActive = i === current;
+              return (
+                <div
+                  key={command.id}
+                  id={`${listId}-${i}`}
+                  role="option"
+                  aria-selected={isActive}
+                  onMouseMove={() => setActive(i)}
+                  onClick={() => runCommand(command)}
+                  className={`flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm ${
+                    isActive ? "bg-bg-elevated-2 text-ink" : "text-muted"
+                  }`}
                 >
-                  {command.group}
-                </p>
-              )}
-              <div
-                id={`${listId}-${i}`}
-                role="option"
-                aria-selected={isActive}
-                onMouseMove={() => setActive(i)}
-                onClick={() => runCommand(command)}
-                className={`flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm ${
-                  isActive ? "bg-bg-elevated-2 text-ink" : "text-muted"
-                }`}
-              >
-                <Icon size={16} className={isActive ? "text-accent" : undefined} />
-                <span className="min-w-0 flex-1 truncate">
-                  <span className="font-semibold text-ink">{command.label}</span>
-                  {command.hint && (
-                    <span className="ml-2 text-muted-dim">{command.hint}</span>
-                  )}
-                </span>
-                {isActive &&
-                  (command.group === "Actions" ? (
-                    <CornerDownLeft size={14} aria-hidden="true" className="text-muted-dim" />
-                  ) : (
-                    <ArrowRight size={14} aria-hidden="true" className="text-muted-dim" />
-                  ))}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+                  <Icon size={16} className={isActive ? "text-accent" : undefined} />
+                  <span className="min-w-0 flex-1 truncate">
+                    <span className="font-semibold text-ink">{command.label}</span>
+                    {command.hint && (
+                      <span className="ml-2 text-muted-dim">{command.hint}</span>
+                    )}
+                  </span>
+                  {isActive &&
+                    (command.group === "Actions" ? (
+                      <CornerDownLeft size={14} aria-hidden="true" className="text-muted-dim" />
+                    ) : (
+                      <ArrowRight size={14} aria-hidden="true" className="text-muted-dim" />
+                    ))}
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
 
       <div className="flex items-center justify-between gap-4 border-t border-line px-4 py-2.5 text-[11px] text-muted-dim">
         <span>↑↓ to move · Enter to select</span>
