@@ -22,7 +22,7 @@ type Node = {
   box: { top: number; left: number; width: number };
 };
 
-const nodes: Node[] = [
+export const milestones: Node[] = [
   {
     id: "school",
     org: "1337 Coding School",
@@ -51,6 +51,8 @@ const nodes: Node[] = [
     box: { top: 60, left: 4, width: 40 },
   },
 ];
+
+const nodes = milestones;
 
 const byId = Object.fromEntries(nodes.map((n) => [n.id, n])) as Record<
   Node["id"],

@@ -18,6 +18,8 @@ type ProjectLightboxProps = {
   title: string;
   /** short label under the title, e.g. the project tagline */
   subtitle?: string;
+  /** screenshot to open on (default: the first) */
+  initialIndex?: number;
 };
 
 const SWIPE_THRESHOLD = 60;
@@ -29,6 +31,7 @@ export default function ProjectLightbox({
   screenshots,
   title,
   subtitle,
+  initialIndex = 0,
 }: ProjectLightboxProps) {
   const [index, setIndex] = useState(0);
 
@@ -52,7 +55,7 @@ export default function ProjectLightbox({
 
   // Open/close state transitions are adjusted during render (not in an
   // effect) to avoid cascading re-renders: opening mounts the dialog and
-  // resets to the first shot; closing starts the exit transition. The
+  // resets to the requested shot; closing starts the exit transition. The
   // effects below only handle the async halves (enter frames, unmount).
   //
   // Each setter is guarded by a value check. A setState whose value already
@@ -63,7 +66,7 @@ export default function ProjectLightbox({
   if (open !== prevOpen) {
     setPrevOpen(open);
     if (open) {
-      if (index !== 0) setIndex(0);
+      if (index !== initialIndex) setIndex(initialIndex);
       if (!inDom) setInDom(true);
     } else if (shown) {
       setShown(false);
@@ -272,7 +275,7 @@ export default function ProjectLightbox({
             type="button"
             onClick={onClose}
             aria-label="Close screenshots"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-accent hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-accent hover:bg-accent hover:text-on-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
           >
             <X size={17} />
           </button>
@@ -318,7 +321,7 @@ export default function ProjectLightbox({
                 onClick={() => goTo(index - 1)}
                 disabled={atStart}
                 aria-label="Previous screenshot"
-                className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-bg/85 text-ink transition-all duration-200 hover:scale-105 hover:border-accent hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none disabled:pointer-events-none disabled:opacity-0 sm:left-5"
+                className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-bg/85 text-ink transition-all duration-200 hover:scale-105 hover:border-accent hover:bg-accent hover:text-on-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none disabled:pointer-events-none disabled:opacity-0 sm:left-5"
               >
                 <ChevronLeft size={18} />
               </button>
@@ -327,7 +330,7 @@ export default function ProjectLightbox({
                 onClick={() => goTo(index + 1)}
                 disabled={atEnd}
                 aria-label="Next screenshot"
-                className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-bg/85 text-ink transition-all duration-200 hover:scale-105 hover:border-accent hover:bg-accent hover:text-white focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none disabled:pointer-events-none disabled:opacity-0 sm:right-5"
+                className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-bg/85 text-ink transition-all duration-200 hover:scale-105 hover:border-accent hover:bg-accent hover:text-on-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none disabled:pointer-events-none disabled:opacity-0 sm:right-5"
               >
                 <ChevronRight size={18} />
               </button>

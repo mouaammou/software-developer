@@ -1,8 +1,9 @@
-import { ArrowUpRight, Mail, MapPin, Video } from "lucide-react";
+import { ArrowUpRight, FileText, Mail, MapPin, Video } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import SectionHeading from "./SectionHeading";
 import OrbitMark from "./OrbitMark";
-import { site, mailto } from "./site.data";
+import { site, mailto, cvHref } from "./site.data";
+import CopyEmailButton from "./CopyEmailButton";
 
 const channels = [
   { icon: Mail, label: "Email", value: site.email, href: mailto },
@@ -51,7 +52,7 @@ export default function Contact() {
                 href={site.meetingUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-base font-semibold text-white transition-colors duration-200 hover:bg-accent"
+                className="group inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-base font-semibold text-on-ink transition-colors duration-200 hover:bg-accent hover:text-on-accent"
               >
                 <Video size={18} strokeWidth={2} />
                 Book a call
@@ -67,7 +68,7 @@ export default function Contact() {
               className={
                 site.meetingUrl
                   ? "inline-flex items-center gap-2 rounded-full border border-line bg-bg-elevated px-7 py-4 text-base font-semibold text-ink transition-colors duration-200 hover:border-ink"
-                  : "inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-base font-semibold text-white transition-colors duration-200 hover:bg-accent"
+                  : "inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-base font-semibold text-on-ink transition-colors duration-200 hover:bg-accent hover:text-on-accent"
               }
             >
               <Mail size={18} strokeWidth={2} />
@@ -79,7 +80,7 @@ export default function Contact() {
             {channels.map(({ icon: Icon, label, value, href }) => {
               const body = (
                 <>
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-accent transition-colors duration-200 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-accent transition-colors duration-200 group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent">
                     <Icon size={18} />
                   </span>
                   <span className="min-w-0">
@@ -118,7 +119,7 @@ export default function Contact() {
 
         {/* status card — keeps the column from feeling empty without
             reintroducing a form or an embed */}
-        <div className="flex flex-col justify-between rounded-[1.5rem] border border-line bg-bg-elevated p-8">
+        <div className="flex flex-col self-start rounded-[1.5rem] border border-line bg-bg-elevated p-8">
           <div>
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-accent">
               <span
@@ -136,9 +137,21 @@ export default function Contact() {
             </p>
           </div>
 
-          <p className="mt-8 border-t border-line pt-6 text-sm text-muted-dim">
-            Usually replies within a day.
-          </p>
+          <div className="mt-8 border-t border-line pt-6">
+            <div className="flex flex-wrap gap-2">
+              <a
+                href={cvHref}
+                className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-on-ink transition-colors duration-200 hover:bg-accent hover:text-on-accent"
+              >
+                <FileText size={15} strokeWidth={2} />
+                View CV
+              </a>
+              <CopyEmailButton />
+            </div>
+            <p className="mt-4 text-sm text-muted-dim">
+              Usually replies within a day.
+            </p>
+          </div>
         </div>
       </div>
     </section>

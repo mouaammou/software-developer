@@ -1,248 +1,27 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { GitBranch, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties } from "react";
+import { ArrowRight, ArrowUpRight, GitBranch, Sparkles } from "lucide-react";
 import SectionHeading from "./SectionHeading";
+import { GithubIcon } from "./BrandIcons";
+import {
+  RING_RADII,
+  nodes,
+  type ProjectNode,
+  type Tone,
+} from "./cursus.data";
 
 /**
  * Holy Graph — 1337-style project map.
  *
- * Instead of hand-tuned x/y percentages (which overlap and drift on
- * resize), every node declares a ring + an angle. Positions are derived
- * with polar math, so nodes always sit exactly on their orbit and the
- * layout stays clean at any viewport width — just like the real
- * intranet graph.
+ * Every node declares a ring + an angle (see cursus.data.ts); positions are
+ * derived with polar math, so nodes always sit exactly on their orbit and the
+ * layout stays clean at any viewport width — just like the real intranet
+ * graph. Below `sm` the canvas is too small to label legibly, so the same
+ * rings render as a list instead.
  */
-
-type Tone = "primary" | "secondary" | "muted";
-
-type ProjectNode = {
-  id: string;
-  name: string;
-  /** 0 = center (Libft), 1–4 = orbit index */
-  ring: 0 | 1 | 2 | 3 | 4;
-  /** degrees; 0 = right, 90 = bottom, -90 = top (clockwise) */
-  angle: number;
-  /** diameter as % of the canvas width */
-  size: number;
-  tone: Tone;
-  summary: string;
-  stack: string;
-  year: string;
-};
-
-/** Orbit radii as % of the canvas (center = 50,50). All rings fit on screen. */
-const RING_RADII = [0, 13, 24, 35, 45.5] as const;
-
-const nodes: ProjectNode[] = [
-  // ————— Center: where everything starts —————
-  {
-    id: "libft",
-    name: "Libft",
-    ring: 0,
-    angle: 0,
-    size: 11,
-    tone: "primary",
-    summary: "The core C library that powers the rest of the cursus work.",
-    stack: "C, memory, utilities, strings",
-    year: "2023",
-  },
-
-  // ————— Ring 1: foundations —————
-  {
-    id: "ft_printf",
-    name: "ft_printf",
-    ring: 1,
-    angle: -40,
-    size: 9.5,
-    tone: "primary",
-    summary: "A formatted output library that established the foundation for the rest of the C path.",
-    stack: "C, variadic functions, formatting",
-    year: "2023",
-  },
-  {
-    id: "get_next_line",
-    name: "get_next_line",
-    ring: 1,
-    angle: 95,
-    size: 9.5,
-    tone: "primary",
-    summary: "Buffered line reader built around file descriptors, state and reusable parsing logic.",
-    stack: "C, file descriptors, buffering",
-    year: "2023",
-  },
-  {
-    id: "born2beroot",
-    name: "Born2beroot",
-    ring: 1,
-    angle: 205,
-    size: 9.5,
-    tone: "primary",
-    summary: "Linux hardening, system administration and secure VM configuration.",
-    stack: "Linux, Bash, security, system admin",
-    year: "2023",
-  },
-
-  // ————— Ring 2: algorithms & first systems —————
-  {
-    id: "push_swap",
-    name: "push_swap",
-    ring: 2,
-    angle: 215,
-    size: 9.5,
-    tone: "primary",
-    summary: "Stack-based sorting with aggressive instruction minimization and algorithm tuning.",
-    stack: "C, data structures, sorting",
-    year: "2023",
-  },
-  {
-    id: "philosophers",
-    name: "Philosophers",
-    ring: 2,
-    angle: 152,
-    size: 10,
-    tone: "primary",
-    summary: "Threading, synchronization and deadlock handling under strict timing constraints.",
-    stack: "C, pthreads, concurrency, mutexes",
-    year: "2024",
-  },
-  {
-    id: "so_long",
-    name: "so_long",
-    ring: 2,
-    angle: 12,
-    size: 8.5,
-    tone: "muted",
-    summary: "A small 2D game built around map parsing, sprites and win-state validation.",
-    stack: "C, MiniLibX, game loop",
-    year: "2024",
-  },
-  {
-    id: "exam_rank_02",
-    name: "Exam 02",
-    ring: 2,
-    angle: 90,
-    size: 8.5,
-    tone: "secondary",
-    summary: "Timed exam validating the C foundations under pressure.",
-    stack: "C, algorithms, timed delivery",
-    year: "2023",
-  },
-  {
-    id: "cub3d",
-    name: "cub3d",
-    ring: 2,
-    angle: 288,
-    size: 10,
-    tone: "primary",
-    summary: "Ray-casting engine with textured walls, input handling and classic 3D rendering.",
-    stack: "C, MiniLibX, ray casting, math",
-    year: "2024",
-  },
-
-  // ————— Ring 3: real systems —————
-  {
-    id: "minishell",
-    name: "minishell",
-    ring: 3,
-    angle: 30,
-    size: 11,
-    tone: "primary",
-    summary: "A shell implementation with pipes, redirections, signals, parsing and execution trees.",
-    stack: "C, Unix, parsing, process control",
-    year: "2024",
-  },
-  {
-    id: "netpractice",
-    name: "NetPractice",
-    ring: 3,
-    angle: 118,
-    size: 9,
-    tone: "muted",
-    summary: "Networking practice focused on subnetting, routing tables and IP addressing.",
-    stack: "Networking, IP routing, subnetting",
-    year: "2023",
-  },
-  {
-    id: "cpp_modules",
-    name: "CPP Modules",
-    ring: 3,
-    angle: 190,
-    size: 9.5,
-    tone: "primary",
-    summary: "A set of C++ training modules covering object-oriented design and templates.",
-    stack: "C++, OOP, templates, STL",
-    year: "2024",
-  },
-  {
-    id: "exam_rank_03",
-    name: "Exam 03",
-    ring: 3,
-    angle: 262,
-    size: 8.5,
-    tone: "secondary",
-    summary: "Exam work focused on compact problem solving under time constraints.",
-    stack: "C, algorithms, timed delivery",
-    year: "2024",
-  },
-
-  // ————— Ring 4: advanced track —————
-  {
-    id: "webserv",
-    name: "webserv",
-    ring: 4,
-    angle: 230,
-    size: 11,
-    tone: "primary",
-    summary: "HTTP/1.1 server from scratch with routing, CGI, static file serving and non-blocking I/O.",
-    stack: "C++, Linux sockets, epoll, CGI",
-    year: "2024",
-  },
-  {
-    id: "ft_irc",
-    name: "ft_irc",
-    ring: 4,
-    angle: 285,
-    size: 9,
-    tone: "muted",
-    summary: "IRC server project with socket management, channels, users and command handling.",
-    stack: "C++, sockets, server state",
-    year: "2024",
-  },
-  {
-    id: "exam_rank_05",
-    name: "Exam 05",
-    ring: 4,
-    angle: -25,
-    size: 8.5,
-    tone: "secondary",
-    summary: "A more advanced exam challenge showing breadth across the later C++ track.",
-    stack: "C++, problem solving, speed",
-    year: "2025",
-  },
-  {
-    id: "inception",
-    name: "inception",
-    ring: 4,
-    angle: 120,
-    size: 10,
-    tone: "primary",
-    summary: "Multi-service infrastructure with isolated containers, volumes and reverse proxying.",
-    stack: "Docker, Docker Compose, NGINX, MariaDB",
-    year: "2024",
-  },
-  {
-    id: "ft_transcendence",
-    name: "ft_transcendence",
-    ring: 4,
-    angle: 50,
-    size: 12.5,
-    tone: "primary",
-    summary: "Real-time multiplayer platform with chat, auth, social features and live game state.",
-    stack: "TypeScript, WebSockets, PostgreSQL, Docker",
-    year: "2025",
-  },
-];
 
 /** Polar → canvas percentage. */
 function position(node: ProjectNode) {
@@ -254,11 +33,32 @@ function position(node: ProjectNode) {
   };
 }
 
-const legend: { tone: Tone; label: string }[] = [
-  { tone: "primary", label: "Core cursus work" },
-  { tone: "secondary", label: "Exams & milestones" },
-  { tone: "muted", label: "Supporting projects" },
-];
+/**
+ * Node labels may only break at underscores (ft_ / transcendence), never
+ * mid-word, and shrink to fit the longest unbreakable part. Sized in `cqi`
+ * against the node itself, so the fit holds at every canvas width.
+ */
+function NodeLabel({ name }: { name: string }) {
+  const parts = name.split("_");
+  const longest = Math.max(...parts.map((p) => p.length + 1));
+  return (
+    <span
+      className="max-w-[90%] text-center leading-[1.05] break-normal"
+      style={{ fontSize: `min(11px, ${Math.round(134 / longest)}cqi)` }}
+    >
+      {parts.map((part, i) => (
+        <Fragment key={i}>
+          {part}
+          {i < parts.length - 1 && (
+            <>
+              _<wbr />
+            </>
+          )}
+        </Fragment>
+      ))}
+    </span>
+  );
+}
 
 /** Rings in order, for the phone-width list. */
 const rings = ([0, 1, 2, 3, 4] as const).map((ring) => ({
@@ -267,18 +67,64 @@ const rings = ([0, 1, 2, 3, 4] as const).map((ring) => ({
   nodes: nodes.filter((node) => node.ring === ring),
 }));
 
+const legend: { tone: Tone; label: string }[] = [
+  { tone: "primary", label: "Core cursus work" },
+  { tone: "secondary", label: "Exams & milestones" },
+  { tone: "muted", label: "Supporting projects" },
+];
+
 const toneClasses: Record<Tone, string> = {
-  primary: "border-black/10 bg-accent text-white",
-  secondary: "border-black/10 bg-accent-2 text-ink",
-  muted: "border-line bg-bg-elevated-2 text-ink/70",
+  primary: "border-black/10 bg-accent text-on-accent",
+  secondary: "border-black/10 bg-accent-2 text-on-accent-2",
+  muted: "border-line bg-bg-elevated-2 text-ink/75",
 };
+
+/**
+ * Arms the entrance animation only when the graph starts off screen (so a
+ * visitor who lands on it, or has no JS, sees it immediately), then plays it
+ * once when it scrolls into view.
+ */
+function useEntrance() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState<"idle" | "armed" | "played">("idle");
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) return;
+
+    // Arming is deferred a frame so it isn't a synchronous setState inside
+    // the effect; the observer below then flips it once.
+    const frame = requestAnimationFrame(() => setState("armed"));
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setState("played");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(el);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, []);
+
+  const visible =
+    state === "idle" ? undefined : state === "played" ? "true" : "false";
+  return { ref, visible };
+}
 
 export default function HolyGraph() {
   const [activeId, setActiveId] = useState("ft_transcendence");
+  const { ref: canvasRef, visible } = useEntrance();
 
   const activeNode = useMemo(
     () => nodes.find((node) => node.id === activeId) ?? nodes[0],
-    [activeId]
+    [activeId],
   );
 
   return (
@@ -300,8 +146,11 @@ export default function HolyGraph() {
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[320px_1fr] lg:gap-8">
         {/* ————— Detail panel ————— */}
-        <aside className="relative flex flex-col overflow-hidden rounded-[1.5rem] border border-line bg-bg-elevated p-6 sm:p-7">
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+        <aside
+          aria-live="polite"
+          className="relative flex flex-col self-start overflow-hidden rounded-[1.5rem] border border-line bg-bg-elevated p-6 sm:p-7 lg:sticky lg:top-28"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-accent">
               <Sparkles size={14} />
               Selected project
@@ -311,7 +160,7 @@ export default function HolyGraph() {
             </span>
           </div>
 
-          <div className="relative z-10 mt-7 flex-1 space-y-5">
+          <div className="mt-7 flex-1 space-y-5">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-dim">
                 Orbit {activeNode.ring === 0 ? "core" : activeNode.ring}
@@ -329,14 +178,52 @@ export default function HolyGraph() {
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
                 Stack
               </p>
-              <p className="text-sm leading-relaxed text-muted">
-                {activeNode.stack}
-              </p>
+              <ul className="flex flex-wrap gap-1.5">
+                {activeNode.stack.split(", ").map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-full border border-line bg-bg px-2.5 py-1 text-xs font-medium text-muted"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
+
+          {(activeNode.repo || activeNode.caseStudy) && (
+            <div className="mt-7 flex flex-wrap gap-2 border-t border-line pt-6">
+              {activeNode.caseStudy && (
+                <Link
+                  href={`/work/${activeNode.caseStudy}`}
+                  className="group inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-on-ink transition-colors duration-200 hover:bg-accent hover:text-on-accent"
+                >
+                  Case study
+                  <ArrowRight
+                    size={15}
+                    strokeWidth={2.25}
+                    className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                  />
+                </Link>
+              )}
+              {activeNode.repo && (
+                <a
+                  href={activeNode.repo}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`View the ${activeNode.name} code on GitHub (opens in a new tab)`}
+                  className="inline-flex items-center gap-2 rounded-full border border-line bg-bg px-4 py-2.5 text-sm font-semibold text-ink transition-colors duration-200 hover:border-ink"
+                >
+                  <GithubIcon size={15} />
+                  Code
+                  <ArrowUpRight size={15} strokeWidth={2.25} />
+                </a>
+              )}
+            </div>
+          )}
         </aside>
 
-        {/* ————— Graph canvas ————— */}
+        {/* ————— Graph ————— */}
         <div className="flex flex-col overflow-hidden rounded-[1.5rem] border border-line bg-bg-elevated">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-4 sm:px-6">
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-muted">
@@ -348,8 +235,7 @@ export default function HolyGraph() {
             </span>
           </div>
 
-          {/* ————— phones: the orbit canvas is too small to label its
-              nodes legibly, so the same rings read as a list instead ————— */}
+          {/* ————— phones: the same rings as a list ————— */}
           <div className="space-y-5 p-5 sm:hidden">
             {rings.map(({ ring, label, nodes: ringNodes }) => (
               <div key={ring}>
@@ -379,9 +265,25 @@ export default function HolyGraph() {
             ))}
           </div>
 
-          <div className="relative hidden aspect-square w-full sm:block bg-[radial-gradient(circle_at_center,rgba(26,26,26,0.03),transparent_60%)]">
+          {/* ————— sm and up: the orbit canvas ————— */}
+          <div
+            ref={canvasRef}
+            data-visible={visible}
+            className="relative hidden aspect-square w-full sm:block"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle at center, color-mix(in oklab, var(--ink) 3%, transparent), transparent 60%)",
+            }}
+          >
             {/* subtle grid */}
-            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(26,26,26,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(26,26,26,0.035)_1px,transparent_1px)] bg-size-[36px_36px]" />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-size-[36px_36px]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(color-mix(in oklab, var(--ink) 4%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--ink) 4%, transparent) 1px, transparent 1px)",
+              }}
+            />
 
             {/* orbits — drawn with the same radii the nodes use, so nodes
                 always land exactly on their ring */}
@@ -399,13 +301,15 @@ export default function HolyGraph() {
                     cy="50"
                     r={radius}
                     fill="none"
+                    pathLength={300}
                     stroke={
                       isActiveRing
-                        ? "rgba(204,65,11,0.5)"
-                        : "rgba(26,26,26,0.12)"
+                        ? "color-mix(in oklab, var(--accent) 55%, transparent)"
+                        : "color-mix(in oklab, var(--ink) 14%, transparent)"
                     }
                     strokeWidth={isActiveRing ? 0.5 : 0.25}
-                    className="transition-all duration-300"
+                    className="orbit-ring transition-[stroke,stroke-width] duration-300"
+                    style={{ "--delay": `${index * 120}ms` } as CSSProperties}
                   />
                 );
               })}
@@ -423,40 +327,41 @@ export default function HolyGraph() {
                     onMouseEnter={() => setActiveId(node.id)}
                     onFocus={() => setActiveId(node.id)}
                     onClick={() => setActiveId(node.id)}
-                    className={`group absolute -translate-x-1/2 -translate-y-1/2 rounded-full outline-none transition-[transform,opacity] duration-300 ${
+                    className={`orbit-node group absolute -translate-x-1/2 -translate-y-1/2 rounded-full outline-none [container-type:inline-size] ${
                       isActive ? "z-20" : "z-0 hover:z-10 focus-visible:z-10"
                     }`}
-                    style={{
-                      left: `${x}%`,
-                      top: `${y}%`,
-                      // % of the square canvas → scales with the viewport
-                      width: `${node.size}%`,
-                      height: `${node.size}%`,
-                      minWidth: "2.25rem",
-                      minHeight: "2.25rem",
-                    }}
+                    style={
+                      {
+                        left: `${x}%`,
+                        top: `${y}%`,
+                        // % of the square canvas → scales with the viewport
+                        width: `${node.size}%`,
+                        height: `${node.size}%`,
+                        minWidth: "2.25rem",
+                        minHeight: "2.25rem",
+                        "--delay": `${400 + node.ring * 140}ms`,
+                      } as CSSProperties
+                    }
                     aria-label={node.name}
                     aria-pressed={isActive}
                   >
                     {/* glow behind the active node */}
                     <span
-                      className={`absolute inset-0 rounded-full blur-xl transition-opacity duration-300 ${
+                      aria-hidden="true"
+                      className={`absolute inset-0 rounded-full bg-accent/35 blur-xl transition-opacity duration-300 ${
                         isActive ? "opacity-70" : "opacity-0"
                       }`}
-                      style={{ backgroundColor: "rgba(204,65,11,0.35)" }}
                     />
                     <span
-                      className={`relative flex h-full w-full items-center justify-center rounded-full border px-1 text-center text-[8px] font-black uppercase leading-[1.1] tracking-wide shadow-[0_0_0_1px_rgba(26,26,26,0.05),0_10px_20px_rgba(26,26,26,0.10)] transition-all duration-300 sm:text-[10px] lg:text-[11px] ${
+                      className={`relative flex h-full w-full items-center justify-center rounded-full border font-black uppercase shadow-card transition-all duration-300 group-focus-visible:ring-4 group-focus-visible:ring-accent/40 ${
                         toneClasses[node.tone]
                       } ${
                         isActive
                           ? "scale-110 ring-4 ring-accent/25"
-                          : "opacity-80 group-hover:scale-105 group-hover:opacity-100"
+                          : "opacity-85 group-hover:scale-105 group-hover:opacity-100"
                       }`}
                     >
-                      <span className="line-clamp-2 max-w-[85%] overflow-hidden break-words">
-                        {node.name}
-                      </span>
+                      <NodeLabel name={node.name} />
                     </span>
                   </button>
                 );

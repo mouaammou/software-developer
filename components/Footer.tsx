@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUp, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import OrbitMark from "./OrbitMark";
@@ -11,7 +12,7 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line px-6 py-10">
+    <footer className="border-t border-line px-6 py-10 print:hidden">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <OrbitMark className="h-8 w-8 text-accent" />
@@ -34,20 +35,20 @@ export default function Footer() {
                 ? { target: "_blank", rel: "noreferrer" }
                 : {})}
               aria-label={label}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-accent hover:bg-accent hover:text-white"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-accent hover:bg-accent hover:text-on-accent"
             >
               <Icon size={15} />
             </a>
           ))}
         </div>
 
-        <a
-          href="#top"
+        <Link
+          href="/#top"
           className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors duration-200 hover:text-accent"
         >
           Back to top
           <ArrowUp size={13} strokeWidth={2} />
-        </a>
+        </Link>
       </div>
     </footer>
   );

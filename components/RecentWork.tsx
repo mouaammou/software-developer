@@ -34,8 +34,8 @@ export default function RecentWork() {
       />
 
       <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-        Real systems, shipped end to end. Open a project to flip through every
-        screenshot.
+        Real systems, shipped end to end. Read a case study for the full
+        story, or open a cover to flip through every screenshot.
       </p>
 
       {/* default stretch alignment: cards in a row share a height, so the
