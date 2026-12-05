@@ -12,8 +12,8 @@ import { OPEN_PALETTE_EVENT } from "./CommandPalette";
    a phone-width bar without wrapping onto two lines. */
 const links = [
   { id: "work", label: "Work", short: "Work" },
-  { id: "curriculum", label: "Curriculum", short: "Journey" },
-  { id: "holy-graph", label: "Holy Graph", short: "Graph" },
+  { id: "experience", label: "Experience", short: "Exp." },
+  { id: "services", label: "Services", short: "Services" },
   { id: "contact", label: "Contact", short: "Contact" },
 ];
 
@@ -49,8 +49,15 @@ export default function Nav() {
     return () => observer.disconnect();
   }, [onHome]);
 
-  // On other pages the links lead home; a case study counts as "Work".
-  const current = onHome ? active : pathname.startsWith("/work/") ? "work" : null;
+  // On other pages the links lead home; a case study counts as "Work",
+  // the education page as "Experience".
+  const current = onHome
+    ? active
+    : pathname.startsWith("/work/")
+      ? "work"
+      : pathname === "/education"
+        ? "experience"
+        : null;
 
   return (
     <header className="fixed inset-x-0 top-4 z-50 flex items-center justify-center gap-2 px-3 sm:top-6 sm:gap-3 sm:px-4 print:hidden">

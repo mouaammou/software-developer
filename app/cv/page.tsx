@@ -4,8 +4,8 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import PrintButton from "@/components/PrintButton";
 import { site, skills } from "@/components/site.data";
-import { projects } from "@/components/projects.data";
-import { milestones } from "@/components/Curriculum";
+import { getProject, moreProjects } from "@/components/projects.data";
+import { education, experience } from "@/components/experience.data";
 import { nodes } from "@/components/cursus.data";
 
 export const metadata: Metadata = {
@@ -20,8 +20,6 @@ export const metadata: Metadata = {
  * opens the print dialog, where "Save as PDF" produces the file.
  */
 export default function CvPage() {
-  const school = milestones.find((m) => m.id === "school");
-  const experience = milestones.filter((m) => m.id !== "school");
   const cursus = nodes.filter((n) => n.tone !== "secondary").map((n) => n.name);
   const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
@@ -45,10 +43,10 @@ export default function CvPage() {
             {site.name}
           </h1>
           <p className="mt-2 text-lg font-semibold text-accent">
-            Full-Stack Software Engineer
+            {site.role}
           </p>
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
-            <li>{site.location}</li>
+            <li>{site.workMode}</li>
             <li>
               <a href={`mailto:${site.email}`} className="hover:text-accent">
                 {site.email}
@@ -66,7 +64,7 @@ export default function CvPage() {
             </li>
           </ul>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-ink">
-            {site.pitch} {site.status}, looking for {site.lookingFor}.
+            {site.pitch} Open to {site.lookingFor}.
           </p>
         </header>
 
@@ -82,68 +80,58 @@ export default function CvPage() {
                 <p className="text-sm text-muted-dim">{m.period}</p>
               </div>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                {m.description}
+                {m.summary}
               </p>
-            </div>
-          ))}
-        </CvSection>
-
-        {/* ————— projects ————— */}
-        <CvSection title="Selected projects">
-          {projects.map((p) => (
-            <div key={p.slug} className="break-inside-avoid">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <h3 className="text-lg font-bold text-ink">
-                  {p.title}{" "}
-                  <span className="font-medium text-muted">· {p.role}</span>
-                </h3>
-                {p.website && (
-                  <a
-                    href={p.website}
-                    className="text-sm text-muted-dim hover:text-accent"
-                  >
-                    {host(p.website)}
-                  </a>
-                )}
-              </div>
-              <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-sm leading-relaxed text-muted marker:text-accent">
-                {/* two per project in print, so the CV fits one page */}
-                {p.highlights.slice(0, 3).map((h, i) => (
-                  <li key={h} className={i === 2 ? "print:hidden" : undefined}>
-                    {h}
-                  </li>
-                ))}
-              </ul>
-              {p.tech && (
+              {m.caseStudy && getProject(m.caseStudy)?.tech && (
                 <p className="mt-1.5 text-xs font-medium text-muted-dim">
-                  {p.tech.join(" · ")}
+                  {getProject(m.caseStudy)?.tech?.join(" · ")}
                 </p>
               )}
             </div>
           ))}
         </CvSection>
 
+        {/* ————— other projects ————— */}
+        <CvSection title="Other projects">
+          <ul className="space-y-1.5 text-sm leading-relaxed text-muted">
+            {moreProjects.map((p) => (
+              <li key={p.slug} className="break-inside-avoid">
+                <span className="font-semibold text-ink">{p.title}</span>
+                {" · "}
+                {p.tagline}
+                {p.tech && (
+                  <span className="text-muted-dim"> ({p.tech.join(", ")})</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </CvSection>
+
         {/* ————— education ————— */}
-        {school && (
-          <CvSection title="Education">
-            <div className="break-inside-avoid">
+        <CvSection title="Education">
+          {education.map((school, i) => (
+            <div key={school.id} className="break-inside-avoid">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <h3 className="text-lg font-bold text-ink">
                   {school.org}{" "}
-                  <span className="font-medium text-muted">· {school.role}</span>
+                  <span className="font-medium text-muted">· {school.program}</span>
                 </h3>
                 <p className="text-sm text-muted-dim">{school.period}</p>
               </div>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                {school.description}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                <span className="font-semibold text-ink">Cursus projects: </span>
-                {cursus.join(", ")}.
-              </p>
+              {school.summary && (
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                  {school.summary}
+                </p>
+              )}
+              {i === 0 && (
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  <span className="font-semibold text-ink">Cursus projects: </span>
+                  {cursus.join(", ")}.
+                </p>
+              )}
             </div>
-          </CvSection>
-        )}
+          ))}
+        </CvSection>
 
         {/* ————— skills ————— */}
         <CvSection title="Skills">

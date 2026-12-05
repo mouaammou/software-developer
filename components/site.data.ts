@@ -38,7 +38,6 @@ export const site = {
    */
   pitch:
     "I design and ship AI agents and full-stack products for startups, end to end: from the first spec to production.",
-  status: "Freelance full-stack & AI engineer, studying at 42 Paris",
   lookingFor: "freelance projects and full-stack or AI engineering roles",
 } as const;
 
@@ -55,25 +54,33 @@ function siteUrl() {
 }
 
 /**
- * Skills for the CV page, grouped. Only what the projects, the cursus and
- * the public repositories actually show (e.g. Python: miniORM, NeetCode).
+ * Skills for the CV page, grouped. Only what the experience, the projects
+ * and the cursus actually show.
  */
 export const skills = [
   {
     group: "Languages",
-    items: ["TypeScript", "JavaScript", "C", "C++", "Python", "SQL"],
+    items: ["TypeScript", "JavaScript", "Python", "C", "C++", "SQL", "Bash"],
+  },
+  {
+    group: "AI",
+    items: ["LLM APIs (Gemini, Claude)", "AI agents", "Tool use", "Structured outputs", "MCP (server & client)", "Firecrawl"],
   },
   {
     group: "Web",
-    items: ["Next.js", "React", "Tailwind CSS", "Supabase", "PostgreSQL", "WebSockets", "REST APIs"],
+    items: ["Next.js", "React", "Node.js", "Tailwind CSS", "REST APIs", "WebSockets"],
   },
   {
-    group: "AI & integrations",
-    items: ["Gemini API", "v0 API", "Moodle API"],
+    group: "Data",
+    items: ["PostgreSQL", "Supabase", "MariaDB", "Schema design"],
   },
   {
-    group: "Systems & infrastructure",
-    items: ["Docker", "Docker Compose", "NGINX", "Linux", "Bash", "Sockets"],
+    group: "DevOps & cloud",
+    items: ["Docker", "Kubernetes (K3s)", "Argo CD", "Ansible", "GitHub Actions", "NGINX", "Vercel"],
+  },
+  {
+    group: "Security",
+    items: ["JWT", "OAuth", "2FA", "Role-based access", "Linux hardening", "OWASP Top 10"],
   },
 ] as const;
 

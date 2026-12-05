@@ -33,7 +33,7 @@ export default function Contact() {
 
       <SectionHeading
         eyebrow="Contact"
-        lines={["Contact", "Me"]}
+        lines={["Let's build something"]}
         id="contact-title"
       />
 

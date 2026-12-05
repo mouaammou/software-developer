@@ -1,11 +1,11 @@
 import Hero from "@/components/Hero";
 import RecentWork from "@/components/RecentWork";
-import Curriculum from "@/components/Curriculum";
-import HolyGraph from "@/components/HolyGraph";
+import Experience from "@/components/Experience";
+import Services from "@/components/Services";
 import OpenSource from "@/components/OpenSource";
 import Contact from "@/components/Contact";
 import { site } from "@/components/site.data";
-import { milestones } from "@/components/Curriculum";
+import { education } from "@/components/experience.data";
 
 /** Re-fetch the GitHub stats in OpenSource at most once a day. */
 export const revalidate = 86400;
@@ -30,7 +30,7 @@ const personJsonLd = {
   },
   alumniOf: {
     "@type": "EducationalOrganization",
-    name: milestones.find((m) => m.id === "school")?.org,
+    name: education[0]?.org,
   },
   sameAs: [site.github, site.linkedin],
 };
@@ -47,8 +47,8 @@ export default function Home() {
       />
       <Hero />
       <RecentWork />
-      <Curriculum />
-      <HolyGraph />
+      <Experience />
+      <Services />
       <OpenSource />
       <Contact />
     </main>

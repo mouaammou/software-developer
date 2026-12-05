@@ -22,28 +22,10 @@ const repos = [
     language: "C++",
   },
   {
-    name: "ft_transcendence",
-    description:
-      "Real-time Pong and Connect Four with remote players, authentication and user management. Team project.",
-    language: "JavaScript",
-  },
-  {
     name: "IRC_SERVER",
     description:
       "An IRC server handling sockets, users, channels and the protocol's commands for real-time messaging.",
     language: "C++",
-  },
-  {
-    name: "minishell-42",
-    description:
-      "A small bash: parsing, pipes, redirections, signals and process control.",
-    language: "C",
-  },
-  {
-    name: "neetcode-submissions",
-    description:
-      "Ongoing data structures and algorithms practice: my NeetCode problem submissions.",
-    language: "Python",
   },
 ] as const;
 
@@ -104,16 +86,16 @@ export default async function OpenSource() {
     >
       <SectionHeading
         eyebrow="On GitHub"
-        lines={["Open", "Source"]}
+        lines={["Open source"]}
         id="open-source-title"
       />
 
       <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-        Systems work from the cursus and side projects, in the open: servers,
-        a shell, an ORM, and steady algorithms practice.
+        Low-level work in the open: an ORM built from scratch, an HTTP
+        server and an IRC server.
       </p>
 
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-12 grid gap-4 md:grid-cols-3">
         {repos.map((repo, i) => {
           const s = stats[i];
           return (
