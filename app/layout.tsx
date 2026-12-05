@@ -20,8 +20,8 @@ const satoshi = localFont({
   display: "swap",
 });
 
-const title = `${site.name} — Full-Stack Software Engineer`;
-const description = `${site.pitch} ${site.status}, looking for ${site.lookingFor}.`;
+const title = `${site.name} — ${site.role}`;
+const description = `${site.pitch} Open to ${site.lookingFor}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -33,12 +33,14 @@ export const metadata: Metadata = {
   keywords: [
     site.name,
     "full-stack developer",
-    "software engineer",
+    "AI engineer",
+    "freelance",
+    "AI agents",
+    "MCP",
     "Next.js",
-    "Supabase",
-    "1337 Coding School",
-    "42 Network",
-    "Morocco",
+    "Node.js",
+    "42 Paris",
+    "Paris",
   ],
   alternates: { canonical: "/" },
   openGraph: {

@@ -17,6 +17,7 @@ import {
   CornerDownLeft,
   FileText,
   FolderOpen,
+  GraduationCap,
   Hash,
   Mail,
   Moon,
@@ -43,8 +44,8 @@ type Command = {
 
 const sections = [
   { id: "work", label: "Work" },
-  { id: "curriculum", label: "Journey" },
-  { id: "holy-graph", label: "Holy Graph" },
+  { id: "experience", label: "Experience" },
+  { id: "services", label: "Services & how I work" },
   { id: "open-source", label: "Open source" },
   { id: "contact", label: "Contact" },
 ];
@@ -114,6 +115,14 @@ export default function CommandPalette() {
         icon: Hash,
         run: () => goToSection(id),
       })),
+      {
+        id: "education",
+        group: "Go to",
+        label: "Education & the Holy Graph",
+        icon: GraduationCap,
+        keywords: "42 school cursus peer",
+        run: () => router.push("/education"),
+      },
       ...projects.map<Command>((p) => ({
         id: `project-${p.slug}`,
         group: "Case studies",

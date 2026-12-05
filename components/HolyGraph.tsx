@@ -14,7 +14,7 @@ import {
 } from "./cursus.data";
 
 /**
- * Holy Graph — 1337-style project map.
+ * Holy Graph — the 42 cursus as a project map.
  *
  * Every node declares a ring + an angle (see cursus.data.ts); positions are
  * derived with polar math, so nodes always sit exactly on their orbit and the
@@ -134,13 +134,13 @@ export default function HolyGraph() {
       className="mx-auto max-w-6xl px-6 py-20 sm:py-24"
     >
       <SectionHeading
-        eyebrow="1337 cursus"
-        lines={["Holy", "Graph"]}
+        eyebrow="42 cursus"
+        lines={["The Holy Graph"]}
         id="holy-graph-title"
       />
 
       <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-        Every project of the 1337 cursus, mapped as orbits growing outward
+        Every project of the 42 cursus, mapped as orbits growing outward
         from Libft at the centre. Select a node to read what it involved.
       </p>
 

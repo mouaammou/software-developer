@@ -1,5 +1,5 @@
 /**
- * The 1337 cursus as data: read by the Holy Graph, the CV page and the
+ * The 42 cursus as data: read by the Holy Graph, the CV page and the
  * command palette, so a project is only ever described once.
  *
  * Every node declares a ring + an angle rather than x/y percentages;
