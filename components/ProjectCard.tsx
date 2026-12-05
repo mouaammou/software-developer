@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Project } from "./projects.data";
 import ProjectCover from "./ProjectCover";
 import ProjectActions from "./ProjectActions";
@@ -49,32 +50,29 @@ export default function ProjectCard({
             featured && "lg:text-3xl",
           )}
         >
-          {project.title}
+          {/* the stretched-link pattern isn't used: the cover is its own
+              button (gallery), so only the title links to the case study */}
+          <Link
+            href={`/work/${project.slug}`}
+            className="transition-colors duration-200 hover:text-accent"
+          >
+            {project.title}
+          </Link>
         </h3>
 
         <p className="mt-2 text-base font-medium text-muted">
           {project.tagline}
         </p>
 
-        {/* clamped on the grid cards so a long write-up can't stretch its row
-            far past its neighbours; the featured card has the width for it */}
-        <p
-          className={cn(
-            "mt-4 text-base leading-relaxed text-muted",
-            !featured && "line-clamp-4",
-          )}
-        >
-          {project.description}
+        <p className="mt-4 text-base leading-relaxed text-muted">
+          {project.summary}
         </p>
 
         {project.tech && project.tech.length > 0 && (
           <TechChips items={project.tech} />
         )}
 
-        <ProjectActions
-          project={project}
-          onOpenScreenshots={onOpenScreenshots}
-        />
+        <ProjectActions project={project} />
       </div>
     </article>
   );

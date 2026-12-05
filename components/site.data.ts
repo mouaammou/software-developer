@@ -2,7 +2,8 @@
  * Single source of truth for identity + contact details.
  * Every section reads from here, so a link is only ever changed once.
  *
- * TODO: replace the three placeholder URLs below with your real ones.
+ * TODO: set `meetingUrl` once you have a real booking or call link, and
+ * `cvUrl` if you'd rather offer your own PDF than the generated /cv page.
  */
 export const site = {
   name: "Mouad Ouaammou",
@@ -14,17 +15,65 @@ export const site = {
   github: "https://github.com/mouaammou/",
   linkedin: "https://www.linkedin.com/in/mouad-ouaammou-36a7b8175/",
   /**
-   * TODO: replace with your real Google Meet room, e.g.
-   * https://meet.google.com/abc-defg-hij
-   * A "New meeting" > "Get a meeting link to share" in Google Calendar
-   * or Google Meet gives you a reusable link — it's not booking a slot,
-   * it just opens the call, so pair it with a message asking people to
-   * suggest a time by email first.
+   * Link for the "Book a call" button in Contact, e.g. a Cal.com page or a
+   * reusable Google Meet room (https://meet.google.com/abc-defg-hij).
+   * While this is null the call button is hidden and email is the primary
+   * action, so the page never links to a placeholder.
    */
-  googleMeet: "https://meet.google.com/",
+  meetingUrl: null as string | null,
+  /**
+   * Your own CV file, e.g. "/cv.pdf" placed in public/. While null, the
+   * "CV" links open /cv, a printable resume generated from this site's data.
+   */
+  cvUrl: null as string | null,
 
-  /** Used for metadata only. */
-  url: "https://mouadouaammou.com",
+  /** Absolute origin for metadata, canonical links, sitemap and share images. */
+  url: siteUrl(),
+
+  /**
+   * One-line pitch, reused by the hero, metadata, share images and the CV.
+   * Kept to verifiable claims: everything here is on the page.
+   */
+  pitch:
+    "I build full-stack products for real clients, end to end: from requirements and architecture through to production.",
+  status: "Final-year at 1337 Coding School (42 Network)",
+  lookingFor: "a software engineering internship or a full-stack role",
 } as const;
 
+/**
+ * Where the site lives. Set NEXT_PUBLIC_SITE_URL once a custom domain is
+ * connected; until then Vercel's production domain is used, so canonical
+ * links and share images never point at a domain that isn't serving the site.
+ */
+function siteUrl() {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL)
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  return "http://localhost:3000";
+}
+
+/**
+ * Skills for the CV page, grouped. Only what the projects, the cursus and
+ * the public repositories actually show (e.g. Python: miniORM, NeetCode).
+ */
+export const skills = [
+  {
+    group: "Languages",
+    items: ["TypeScript", "JavaScript", "C", "C++", "Python", "SQL"],
+  },
+  {
+    group: "Web",
+    items: ["Next.js", "React", "Tailwind CSS", "Supabase", "PostgreSQL", "WebSockets", "REST APIs"],
+  },
+  {
+    group: "AI & integrations",
+    items: ["Gemini API", "v0 API", "Moodle API"],
+  },
+  {
+    group: "Systems & infrastructure",
+    items: ["Docker", "Docker Compose", "NGINX", "Linux", "Bash", "Sockets"],
+  },
+] as const;
+
 export const mailto = `mailto:${site.email}`;
+export const cvHref = site.cvUrl ?? "/cv";

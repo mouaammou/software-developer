@@ -40,7 +40,7 @@ export default function SectionHeading({
             key={line}
             className={
               i === lines.length - 1 && lines.length > 1
-                ? "block text-transparent [-webkit-text-stroke:1px_#b7b3aa]"
+                ? "block text-transparent [-webkit-text-stroke:1px_var(--outline)]"
                 : "block text-ink"
             }
           >

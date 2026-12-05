@@ -1,17 +1,53 @@
 @import "tailwindcss";
 
+/* `dark:` follows the class set on <html> by the theme script in layout.tsx,
+   not the media query, so the visitor's toggle wins over the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   /* Light theme — airy, off-white canvas with near-black ink */
   --bg: #f7f7f5;
   --bg-elevated: #ffffff;
   --bg-elevated-2: #edecea;
   --ink: #1a1a1a;
+  /* text drawn on an --ink surface (the primary buttons) */
+  --on-ink: #ffffff;
   --muted: #6b6862;
-  --muted-dim: #a5a19a;
+  /* muted-dim and accent are tuned to the lightest / brightest values that
+     still clear WCAG AA (4.5:1) as small text on --bg and white */
+  --muted-dim: #75716b;
   --line: #e4e2dd;
-  --accent: #d9450c;
+  --accent: #cc410b;
+  /* text drawn on an --accent surface */
+  --on-accent: #ffffff;
   --accent-2: #c6ff3d;
+  /* text drawn on --accent-2; the lime is light in both themes */
+  --on-accent-2: #1a1a1a;
+  /* stroke for the outlined second line of display headings — large text,
+     so it needs 3:1 against --bg */
+  --outline: #928f88;
   --font-body: var(--font-satoshi), "Satoshi", -apple-system, sans-serif;
+  color-scheme: light;
+}
+
+/* Dark theme — warm near-black, so the orange and lime keep their character.
+   Every text token re-checked for AA against --bg and both elevations. */
+.dark {
+  --bg: #121211;
+  --bg-elevated: #1b1b19;
+  --bg-elevated-2: #262523;
+  --ink: #f2f0ec;
+  --on-ink: #121211;
+  --muted: #aaa69e;
+  --muted-dim: #8f8b83;
+  --line: #2e2d2a;
+  --accent: #f2692e;
+  --on-accent: #121211;
+  --outline: #6e6a63;
+  /* the lime wash turns muddy over near-black at light-theme strength */
+  --glow-lime: 8%;
+  --glow-accent: 12%;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -19,17 +55,22 @@
   --color-bg-elevated: var(--bg-elevated);
   --color-bg-elevated-2: var(--bg-elevated-2);
   --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
   --color-muted: var(--muted);
   --color-muted-dim: var(--muted-dim);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --color-accent-2: var(--accent-2);
+  --color-on-accent-2: var(--on-accent-2);
   --font-sans: var(--font-body);
 
   /* the one elevation step in the system: a card lifting under the cursor.
-     Tinted with --ink rather than pure black so it stays warm on the
-     off-white canvas instead of reading as grey haze. */
-  --shadow-card: 0 18px 40px -24px color-mix(in oklab, var(--ink) 40%, transparent);
+     Tinted with black at low strength so it stays soft on the off-white
+     canvas and still reads on the dark one. */
+  --shadow-card: 0 18px 40px -24px rgb(0 0 0 / 0.35);
+  /* floating chrome: the nav pill, the portrait, the palette */
+  --shadow-float: 0 8px 30px rgb(0 0 0 / 0.1);
 }
 
 /* Base element styles live in @layer base so that a utility class can still
@@ -51,7 +92,7 @@
 
   ::selection {
     background: var(--accent);
-    color: #ffffff;
+    color: var(--on-accent);
   }
 
   :focus-visible {
@@ -67,12 +108,12 @@
   background-image:
     radial-gradient(
       55% 45% at 12% 8%,
-      color-mix(in oklab, var(--accent-2) 24%, transparent),
+      color-mix(in oklab, var(--accent-2) var(--glow-lime, 24%), transparent),
       transparent 70%
     ),
     radial-gradient(
       50% 42% at 88% 6%,
-      color-mix(in oklab, var(--accent) 16%, transparent),
+      color-mix(in oklab, var(--accent) var(--glow-accent, 16%), transparent),
       transparent 70%
     );
 }
@@ -87,14 +128,89 @@
   }
 }
 
+/* Holy Graph entrance: rings draw themselves, then nodes settle onto them
+   ring by ring. The graph renders fully visible on the server; the client
+   arms it with data-visible="false" only once it knows the graph is off
+   screen, then flips it to "true" on scroll — so without JavaScript nothing
+   is ever hidden. Nodes animate `scale`, not `transform`, because their
+   centring uses Tailwind's `translate` property. */
+@keyframes orbit-draw {
+  from {
+    stroke-dashoffset: 300;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes node-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@utility orbit-ring {
+  stroke-dasharray: 300;
+  [data-visible="false"] & {
+    stroke-dashoffset: 300;
+  }
+  [data-visible="true"] & {
+    animation: orbit-draw 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--delay, 0ms);
+  }
+}
+
+@utility orbit-node {
+  [data-visible="false"] & {
+    opacity: 0;
+  }
+  [data-visible="true"] & {
+    animation: node-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--delay, 0ms);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   * {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Printing (the CV's "Download PDF") always uses light ink on white paper,
+   whatever theme is on screen. */
+@media print {
+  :root,
+  .dark {
+    --bg: #ffffff;
+    --bg-elevated: #ffffff;
+    --ink: #1a1a1a;
+    --muted: #4f4c47;
+    --muted-dim: #6b6862;
+    --line: #e4e2dd;
+    --accent: #cc410b;
+    color-scheme: light;
+  }
+
+  /* everything is sized in rem, so this scales the whole CV down to fit
+     a single A4 page */
+  html {
+    scroll-padding-top: 0;
+    font-size: 12px;
+  }
+
+  @page {
+    margin: 14mm 16mm;
   }
 }

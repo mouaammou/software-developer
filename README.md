@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mouad Ouaammou — Portfolio
 
-## Getting Started
+Personal portfolio: client and school projects with full case studies, my
+path through 1337 Coding School (42 Network), an interactive map of the 1337
+cursus, and a printable CV generated from the same data.
 
-First, run the development server:
+Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4.
+Every page is statically generated; the home page re-fetches GitHub stats
+once a day.
+
+## Features
+
+- **Case studies** at `/work/[slug]`: context, what I built, stack and a
+  captioned walkthrough of every screen
+- **CV** at `/cv`, built from the data files; "Download PDF" prints it to a
+  single A4 page
+- **Light and dark themes**, following the OS until the visitor picks one
+- **⌘K / Ctrl+K command palette** for sections, case studies and actions
+- **Holy Graph**: the 1337 cursus as orbits, linked to the real repositories
+- **Share images** generated per page, plus sitemap, robots and JSON-LD
+
+## Run it locally
+
+Requires Node.js 20 or newer. This project uses **npm** (`package-lock.json`).
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # production build
+npm run lint    # ESLint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things live
 
-## Learn More
+| Path | What it is |
+| --- | --- |
+| `components/site.data.ts` | Name, contact links, pitch, skills; every section reads from here |
+| `components/projects.data.ts` | Projects: cards, case studies and screenshot galleries |
+| `components/cursus.data.ts` | The 1337 cursus projects shown in the Holy Graph |
+| `components/Curriculum.tsx` | The school → client work → internship timeline |
+| `components/OpenSource.tsx` | The curated list of public repositories |
+| `app/globals.css` | Colour tokens and the base styles |
+| `public/projects/project-N/` | Screenshots per project (WebP) |
 
-To learn more about Next.js, take a look at the following resources:
+## Configuration
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Your custom domain, e.g. `https://example.com`. Defaults to the Vercel production domain |
+| `GITHUB_TOKEN` | Optional. Raises the GitHub API rate limit for the open-source stats |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Vercel Web Analytics is included: enable it in the Vercel project settings.
 
-## Deploy on Vercel
+## Adding a project
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Export the screenshots as WebP into `public/projects/project-N/`, plus a
+   `background.webp` used as the card cover.
+2. Add an entry to `projects` in `components/projects.data.ts`. Give every
+   screenshot an `alt` that describes what's on screen: it is also the
+   caption on the case study page. Its case study page, share image and
+   sitemap entry are generated automatically.

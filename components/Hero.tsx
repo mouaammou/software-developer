@@ -1,8 +1,20 @@
 import Image from "next/image";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, FileText, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
-import { site, mailto } from "./site.data";
+import { site, mailto, cvHref } from "./site.data";
+import { projects, liveProjectCount } from "./projects.data";
+import { cursusProjectCount } from "./cursus.data";
 import HeroBackdrop from "./HeroBackdrop";
+
+/**
+ * Proof, not adjectives: every number here is counted from the data files,
+ * so it can't drift out of date when a project is added.
+ */
+const proof = [
+  { value: projects.length, label: "Projects shipped end to end" },
+  { value: liveProjectCount, label: "Live in production today" },
+  { value: cursusProjectCount, label: "1337 cursus projects" },
+];
 
 export default function Hero() {
   return (
@@ -32,20 +44,21 @@ export default function Hero() {
           </svg>
 
           <Image
-            src="/Photo-2.jpeg"
+            src="/portrait.webp"
             alt={`Portrait of ${site.name}`}
-            width={1000}
-            height={1800}
-            priority
-            // sizes="(min-width: 1024px) 420px, 300px"
-            className="aspect-[4/5] w-full rounded-[24px] border border-line object-cover object-[55%] shadow-[0_20px_60px_rgba(26,26,26,0.10)]"
+            width={864}
+            height={1080}
+            preload
+            // the slot is ~420px in the lg two-column layout, ≤300px below it
+            sizes="(min-width: 1024px) 420px, 300px"
+            className="aspect-[4/5] w-full rounded-[24px] border border-line object-cover shadow-float"
           />
 
           <p className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-line bg-bg/90 px-3 py-1.5 text-xs font-semibold text-ink backdrop-blur-sm">
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-accent"
-            />
+            <span aria-hidden="true" className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+            </span>
             Available for work
           </p>
         </div>
@@ -59,29 +72,29 @@ export default function Hero() {
             id="hero-title"
             className="mt-3 text-[clamp(3rem,9vw,6.5rem)] font-black uppercase leading-[0.88] tracking-tight"
           >
-            <span className="block text-ink">Software</span>
-            <span className="block text-transparent [-webkit-text-stroke:1.5px_#b7b3aa]">
+            <span className="block text-ink">Full-stack</span>
+            <span className="block text-transparent [-webkit-text-stroke:1.5px_var(--outline)]">
               Engineer
             </span>
           </h1>
 
           <p className="mt-7 max-w-xl text-xl leading-relaxed text-muted sm:text-2xl">
-            I build full-stack web platforms end to end — from client
-            requirements and architecture through to production.
+            I build products for real clients, end to end:{" "}
+            <span className="font-medium text-ink">
+              a school platform used daily, an AI SaaS with billing,
+            </span>{" "}
+            and bilingual sites in French and Arabic.
           </p>
 
-          <p className="mt-4 max-w-xl text-xl leading-relaxed text-muted sm:text-2xl">
-            Final-year at 1337 Coding School, now looking for a{" "}
-            <span className="font-medium text-ink">
-              software engineering internship or a full-stack role
-            </span>
-            .
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
+            {site.status}, looking for{" "}
+            <span className="font-medium text-ink">{site.lookingFor}</span>.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <a
               href="#work"
-              className="group inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-base font-semibold text-white transition-colors duration-200 hover:bg-accent"
+              className="group inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-base font-semibold text-on-ink transition-colors duration-200 hover:bg-accent hover:text-on-accent"
             >
               View recent work
               <ArrowRight
@@ -91,10 +104,11 @@ export default function Hero() {
               />
             </a>
             <a
-              href="#contact"
+              href={cvHref}
               className="inline-flex items-center gap-2 rounded-full border border-line bg-bg-elevated px-7 py-4 text-base font-semibold text-ink transition-colors duration-200 hover:border-ink"
             >
-              Contact me
+              <FileText size={18} strokeWidth={2} />
+              View CV
             </a>
           </div>
 
@@ -120,6 +134,20 @@ export default function Hero() {
           </ul>
         </div>
       </div>
+
+      {/* proof strip — numbers counted from the data files */}
+      <dl className="relative z-10 mx-auto mt-16 grid max-w-6xl grid-cols-3 divide-x divide-line rounded-[1.5rem] border border-line bg-bg-elevated/80 backdrop-blur-sm sm:mt-20">
+        {proof.map(({ value, label }) => (
+          <div key={label} className="flex flex-col-reverse gap-1 px-4 py-5 sm:px-8 sm:py-7">
+            <dt className="text-xs font-medium leading-snug text-muted sm:text-sm">
+              {label}
+            </dt>
+            <dd className="text-3xl font-black tracking-tight text-ink tabular-nums sm:text-5xl">
+              {value}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }
