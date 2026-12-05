@@ -7,8 +7,10 @@
  */
 export const site = {
   name: "Mouad Ouaammou",
-  role: "Software Engineer",
-  location: "Khouribga, Morocco",
+  role: "Full-Stack & AI Engineer",
+  location: "Paris, France",
+  /** how the location reads in the hero, contact and footer */
+  workMode: "Remote · Paris-based",
   email: "mouadouaammou@gmail.com",
   phone: "+212 682 833 677",
 
@@ -35,9 +37,9 @@ export const site = {
    * Kept to verifiable claims: everything here is on the page.
    */
   pitch:
-    "I build full-stack products for real clients, end to end: from requirements and architecture through to production.",
-  status: "Final-year at 1337 Coding School (42 Network)",
-  lookingFor: "a software engineering internship or a full-stack role",
+    "I design and ship AI agents and full-stack products for startups, end to end: from the first spec to production.",
+  status: "Freelance full-stack & AI engineer, studying at 42 Paris",
+  lookingFor: "freelance projects and full-stack or AI engineering roles",
 } as const;
 
 /**

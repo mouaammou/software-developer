@@ -20,13 +20,13 @@ const personJsonLd = {
   name: site.name,
   url: site.url,
   image: `${site.url}/portrait.webp`,
-  jobTitle: "Full-Stack Software Engineer",
+  jobTitle: site.role,
   description: site.pitch,
   email: `mailto:${site.email}`,
   address: {
     "@type": "PostalAddress",
     addressLocality: site.location.split(",")[0],
-    addressCountry: "MA",
+    addressCountry: "FR",
   },
   alumniOf: {
     "@type": "EducationalOrganization",

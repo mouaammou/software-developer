@@ -2,18 +2,17 @@ import Image from "next/image";
 import { ArrowRight, FileText, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import { site, mailto, cvHref } from "./site.data";
-import { projects, liveProjectCount } from "./projects.data";
-import { cursusProjectCount } from "./cursus.data";
+import { clientCount } from "./projects.data";
 import HeroBackdrop from "./HeroBackdrop";
 
 /**
- * Proof, not adjectives: every number here is counted from the data files,
+ * Proof, not adjectives. The client count is counted from the data files,
  * so it can't drift out of date when a project is added.
  */
 const proof = [
-  { value: projects.length, label: "Projects shipped end to end" },
-  { value: liveProjectCount, label: "Live in production today" },
-  { value: cursusProjectCount, label: "1337 cursus projects" },
+  { value: clientCount, label: "Clients & startups shipped for" },
+  { value: "2024", label: "Shipping client work since" },
+  { value: "EN · FR · AR", label: "Remote · Paris-based" },
 ];
 
 export default function Hero() {
@@ -59,7 +58,7 @@ export default function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
             </span>
-            Available for work
+            Available for new projects
           </p>
         </div>
 
@@ -70,25 +69,35 @@ export default function Hero() {
 
           <h1
             id="hero-title"
-            className="mt-3 text-[clamp(3rem,9vw,6.5rem)] font-black uppercase leading-[0.88] tracking-tight"
+            className="mt-3 text-[clamp(3rem,8.5vw,6rem)] font-black uppercase leading-[0.88] tracking-tight"
           >
             <span className="block text-ink">Full-stack</span>
+            <span className="block text-accent">&amp; AI</span>
             <span className="block text-transparent [-webkit-text-stroke:1.5px_var(--outline)]">
               Engineer
             </span>
           </h1>
 
           <p className="mt-7 max-w-xl text-xl leading-relaxed text-muted sm:text-2xl">
-            I build products for real clients, end to end:{" "}
+            I design and ship{" "}
             <span className="font-medium text-ink">
-              a school platform used daily, an AI SaaS with billing,
+              AI agents and full-stack products
             </span>{" "}
-            and bilingual sites in French and Arabic.
+            for startups, from the first spec to production, and I own what I
+            build.
           </p>
 
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-            {site.status}, looking for{" "}
-            <span className="font-medium text-ink">{site.lookingFor}</span>.
+          <p className="mt-5 inline-flex max-w-xl items-start gap-3 rounded-2xl border border-line bg-bg-elevated/80 px-4 py-3 text-base leading-snug text-muted backdrop-blur-sm">
+            <span className="mt-0.5 shrink-0 rounded-full bg-accent-2 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-on-accent-2">
+              Now
+            </span>
+            <span>
+              Building AI agents and an MCP server for a{" "}
+              <span className="font-medium text-ink">
+                Roblox game-generation startup
+              </span>
+              .
+            </span>
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -96,7 +105,7 @@ export default function Hero() {
               href="#work"
               className="group inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-base font-semibold text-on-ink transition-colors duration-200 hover:bg-accent hover:text-on-accent"
             >
-              View recent work
+              See case studies
               <ArrowRight
                 size={18}
                 strokeWidth={2.25}
@@ -104,11 +113,12 @@ export default function Hero() {
               />
             </a>
             <a
-              href={cvHref}
+              href={site.meetingUrl ?? mailto}
+              {...(site.meetingUrl ? { target: "_blank", rel: "noreferrer" } : {})}
               className="inline-flex items-center gap-2 rounded-full border border-line bg-bg-elevated px-7 py-4 text-base font-semibold text-ink transition-colors duration-200 hover:border-ink"
             >
-              <FileText size={18} strokeWidth={2} />
-              View CV
+              <Mail size={18} strokeWidth={2} />
+              {site.meetingUrl ? "Book a call" : "Start a project"}
             </a>
           </div>
 
@@ -116,7 +126,7 @@ export default function Hero() {
             {[
               { href: site.github, label: "GitHub", icon: GithubIcon },
               { href: site.linkedin, label: "LinkedIn", icon: LinkedinIcon },
-              { href: mailto, label: "Email", icon: Mail },
+              { href: cvHref, label: "CV", icon: FileText },
             ].map(({ href, label, icon: Icon }) => (
               <li key={label}>
                 <a
@@ -142,7 +152,7 @@ export default function Hero() {
             <dt className="text-xs font-medium leading-snug text-muted sm:text-sm">
               {label}
             </dt>
-            <dd className="text-3xl font-black tracking-tight text-ink tabular-nums sm:text-5xl">
+            <dd className="text-2xl font-black tracking-tight text-ink tabular-nums sm:text-4xl">
               {value}
             </dd>
           </div>

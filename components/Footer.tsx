@@ -21,7 +21,7 @@ export default function Footer() {
               {site.name}
             </p>
             <p className="mt-1 text-sm text-muted-dim">
-              © {new Date().getFullYear()} · {site.location}
+              © {new Date().getFullYear()} · {site.workMode}
             </p>
           </div>
         </div>
