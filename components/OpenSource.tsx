@@ -99,13 +99,13 @@ export default async function OpenSource() {
         {repos.map((repo, i) => {
           const s = stats[i];
           return (
-            <li key={repo.name}>
+            <li key={repo.name} className="reveal">
               <a
                 href={`${site.github.replace(/\/$/, "")}/${repo.name}`}
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`${repo.name} on GitHub (opens in a new tab)`}
-                className="group flex h-full flex-col rounded-[1.25rem] border border-line bg-bg-elevated p-6 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:border-muted-dim hover:shadow-card motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="surface group flex h-full flex-col rounded-[1.25rem] border border-line p-6 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:border-muted-dim hover:shadow-card motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <div className="flex items-start justify-between gap-3">
                   <p className="inline-flex min-w-0 items-center gap-2 font-bold text-ink">

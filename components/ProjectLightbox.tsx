@@ -259,7 +259,7 @@ export default function ProjectLightbox({
             className="h-8 w-1 shrink-0 rounded-full bg-accent"
           />
           <div className="min-w-0 flex-1">
-            <h2 className="truncate text-base font-bold tracking-tight text-ink sm:text-lg">
+            <h2 className="truncate text-base font-bold tracking-normal text-ink sm:text-lg">
               {title}
             </h2>
             {subtitle && (

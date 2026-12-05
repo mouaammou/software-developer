@@ -52,7 +52,7 @@ export default function Contact() {
                 href={site.meetingUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-base font-semibold text-on-ink transition-colors duration-200 hover:bg-accent hover:text-on-accent"
+                className="cta-glow group inline-flex items-center gap-2 rounded-full px-7 py-4 text-base font-semibold"
               >
                 <Video size={18} strokeWidth={2} />
                 Book a call
@@ -68,7 +68,7 @@ export default function Contact() {
               className={
                 site.meetingUrl
                   ? "inline-flex items-center gap-2 rounded-full border border-line bg-bg-elevated px-7 py-4 text-base font-semibold text-ink transition-colors duration-200 hover:border-ink"
-                  : "inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-base font-semibold text-on-ink transition-colors duration-200 hover:bg-accent hover:text-on-accent"
+                  : "cta-glow inline-flex items-center gap-2 rounded-full px-7 py-4 text-base font-semibold"
               }
             >
               <Mail size={18} strokeWidth={2} />
@@ -119,7 +119,7 @@ export default function Contact() {
 
         {/* status card — keeps the column from feeling empty without
             reintroducing a form or an embed */}
-        <div className="flex flex-col self-start rounded-[1.5rem] border border-line bg-bg-elevated p-8">
+        <div className="surface flex flex-col self-start rounded-[1.5rem] border border-line p-8">
           <div>
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-accent">
               <span
@@ -128,7 +128,7 @@ export default function Contact() {
               />
               Currently
             </p>
-            <p className="mt-4 text-2xl font-bold leading-snug tracking-tight text-ink">
+            <p className="mt-4 font-display text-2xl font-semibold leading-snug text-ink">
               Open to new projects &amp; roles
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted">

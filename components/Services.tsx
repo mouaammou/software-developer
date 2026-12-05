@@ -64,15 +64,15 @@ export default function Services() {
         {services.map(({ icon: Icon, title, body, proof }) => (
           <li
             key={title}
-            className="flex flex-col rounded-[1.5rem] border border-line bg-bg-elevated p-7"
+            className="surface reveal group flex flex-col rounded-[1.5rem] border border-line p-7 transition-colors duration-300 hover:border-accent/40"
           >
             <span
               aria-hidden="true"
-              className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent/12 text-accent"
+              className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent/12 text-accent shadow-[0_0_24px_-6px_var(--accent)] ring-1 ring-accent/25"
             >
               <Icon size={21} strokeWidth={2} />
             </span>
-            <h3 className="mt-5 text-xl font-bold tracking-tight text-ink">
+            <h3 className="mt-5 text-xl font-semibold tracking-normal text-ink">
               {title}
             </h3>
             <p className="mt-2.5 flex-1 text-base leading-relaxed text-muted">
@@ -93,18 +93,23 @@ export default function Services() {
         ))}
       </ul>
 
-      <div className="mt-16 rounded-[1.75rem] bg-ink p-8 text-on-ink sm:p-12">
-        <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-2">
+      <div className="surface reveal relative mt-16 overflow-hidden rounded-[1.75rem] border border-line p-8 sm:p-12">
+        {/* a warm light source behind the steps */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[70%] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl"
+        />
+        <h3 className="relative text-xs font-semibold uppercase tracking-[0.22em] text-accent">
           How I work
         </h3>
-        <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <ol className="relative mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {steps.map((step, i) => (
             <li key={step.title}>
-              <p className="font-mono text-sm font-semibold text-on-ink/50">
+              <p className="font-display text-4xl font-semibold text-transparent [-webkit-text-stroke:1px_var(--outline)]">
                 {String(i + 1).padStart(2, "0")}
               </p>
-              <p className="mt-2 text-lg font-bold">{step.title}</p>
-              <p className="mt-2 text-[0.95rem] leading-relaxed text-on-ink/70">
+              <p className="mt-3 text-lg font-bold text-ink">{step.title}</p>
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">
                 {step.body}
               </p>
             </li>

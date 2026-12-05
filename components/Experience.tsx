@@ -31,22 +31,22 @@ export default function Experience() {
         </div>
 
         <div>
-          <ol className="relative border-l border-line">
+          <ol className="relative border-l border-transparent [border-image:linear-gradient(to_bottom,var(--accent),var(--line)_30%,var(--line)_80%,transparent)_1]">
             {experience.map((role, i) => (
-              <li key={role.id} className="relative pb-10 pl-8 last:pb-0 sm:pl-10">
+              <li key={role.id} className="reveal relative pb-10 pl-8 last:pb-0 sm:pl-10">
                 {/* timeline dot; the current role is filled */}
                 <span
                   aria-hidden="true"
                   className={`absolute top-1.5 -left-[7px] h-3.5 w-3.5 rounded-full border-2 border-bg ${
                     i === 0
-                      ? "bg-accent ring-4 ring-accent/20"
+                      ? "bg-accent shadow-[0_0_16px_2px_var(--accent)] ring-4 ring-accent/20"
                       : "bg-muted-dim"
                   }`}
                 />
                 <p className="font-mono text-xs font-semibold tracking-wide text-muted-dim uppercase">
                   {role.period}
                 </p>
-                <h3 className="mt-1.5 text-xl font-bold tracking-tight text-ink sm:text-2xl">
+                <h3 className="mt-1.5 text-xl font-bold tracking-normal text-ink sm:text-2xl">
                   {role.org}
                 </h3>
                 <p className="mt-0.5 text-base font-medium text-accent">
@@ -74,7 +74,7 @@ export default function Experience() {
           </ol>
 
           {school && (
-            <div className="mt-12 flex flex-col gap-5 rounded-[1.5rem] border border-line bg-bg-elevated p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div className="surface reveal mt-12 flex flex-col gap-5 rounded-[1.5rem] border border-line p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
               <div className="flex gap-4">
                 <span
                   aria-hidden="true"

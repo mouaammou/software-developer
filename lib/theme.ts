@@ -6,9 +6,7 @@ import { STORAGE_KEY } from "./theme-script";
 export type Theme = "light" | "dark";
 
 /** Browser toolbar colours, matching --bg in globals.css. */
-const barColor: Record<Theme, string> = { light: "#f7f7f5", dark: "#121211" };
-
-const darkQuery = "(prefers-color-scheme: dark)";
+const barColor: Record<Theme, string> = { light: "#f7f7f5", dark: "#0b0a09" };
 
 /** The <html> class is the source of truth; subscribe to its changes. */
 function subscribe(onChange: () => void) {
@@ -35,15 +33,6 @@ export function useTheme() {
     getSnapshot,
     getServerSnapshot,
   );
-}
-
-function storedTheme(): Theme | null {
-  try {
-    const value = localStorage.getItem(STORAGE_KEY);
-    return value === "dark" || value === "light" ? value : null;
-  } catch {
-    return null;
-  }
 }
 
 /** Point every theme-color meta at the page's actual theme, not the OS's. */
@@ -75,16 +64,10 @@ export function toggleTheme() {
 
 /**
  * Mount once: aligns the toolbar colour with the theme the inline script
- * chose, and keeps following the OS while the visitor hasn't picked one.
+ * chose. Dark is the default, so there's no OS preference to follow.
  */
 export function useThemeSync() {
   useEffect(() => {
     syncBarColor(getSnapshot());
-    const media = window.matchMedia(darkQuery);
-    const onChange = () => {
-      if (!storedTheme()) apply(media.matches ? "dark" : "light");
-    };
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
   }, []);
 }
