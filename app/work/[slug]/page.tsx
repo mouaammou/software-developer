@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import CaseStudyGallery from "@/components/CaseStudyGallery";
+import ProjectIllustration from "@/components/ProjectIllustration";
 import { ExternalLink, actionPill } from "@/components/ProjectActions";
 import { getProject, isRepositoryUrl, projects } from "@/components/projects.data";
 import { cn } from "@/lib/utils";
@@ -93,10 +95,12 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
             </div>
             <div>
               <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-dim">
-                Type
+                Client
               </dt>
               <dd className="mt-1.5 text-base font-medium text-ink">
-                {project.tagline}
+                {[project.client, project.engagement, project.period]
+                  .filter(Boolean)
+                  .join(" · ")}
               </dd>
             </div>
             <div>
@@ -108,7 +112,9 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
                   ? "Live in production"
                   : project.website
                     ? "Open source"
-                    : "Private client platform"}
+                    : project.client.startsWith("Confidential")
+                      ? "In production · under NDA"
+                      : "Private client platform"}
               </dd>
             </div>
           </dl>
@@ -172,21 +178,43 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
           </section>
         </div>
 
-        {/* ————— screens ————— */}
-        <section aria-labelledby="screens-title" className="mt-20">
-          <h2
-            id="screens-title"
-            className="text-[clamp(1.75rem,4vw,2.5rem)] font-black uppercase tracking-tight text-ink"
-          >
-            Walkthrough
-          </h2>
-          <p className="mt-2 text-base text-muted">
-            {project.screenshots.length} screens. Select one to enlarge.
-          </p>
-          <div className="mt-8">
-            <CaseStudyGallery project={project} />
-          </div>
-        </section>
+        {/* ————— screens, or how it works when there are none to show ————— */}
+        {project.screenshots.length > 0 ? (
+          <section aria-labelledby="screens-title" className="mt-20">
+            <h2
+              id="screens-title"
+              className="text-[clamp(1.75rem,4vw,2.5rem)] font-black uppercase tracking-tight text-ink"
+            >
+              Walkthrough
+            </h2>
+            <p className="mt-2 text-base text-muted">
+              {project.screenshots.length} screens. Select one to enlarge.
+            </p>
+            <div className="mt-8">
+              <CaseStudyGallery project={project} />
+            </div>
+          </section>
+        ) : (
+          project.cover.kind === "illustration" && (
+            <section aria-labelledby="how-title" className="mt-20">
+              <h2
+                id="how-title"
+                className="text-[clamp(1.75rem,4vw,2.5rem)] font-black uppercase tracking-tight text-ink"
+              >
+                How it works
+              </h2>
+              <div
+                style={{ "--tint": project.tint } as CSSProperties}
+                className="mt-8 rounded-[1.5rem] border border-line bg-[color-mix(in_oklab,var(--tint)_16%,var(--bg-elevated-2))] p-6 sm:p-10"
+              >
+                <ProjectIllustration
+                  name={project.cover.name}
+                  className="mx-auto w-full max-w-3xl"
+                />
+              </div>
+            </section>
+          )
+        )}
 
         {/* ————— next ————— */}
         <nav

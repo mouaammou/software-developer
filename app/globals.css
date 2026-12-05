@@ -214,3 +214,13 @@
     margin: 14mm 16mm;
   }
 }
+
+/* dashes drifting along the connectors in the project illustrations */
+@theme {
+  --animate-flow: flow 1.1s linear infinite;
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -22;
+    }
+  }
+}

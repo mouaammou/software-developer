@@ -19,7 +19,7 @@ const channels = [
     value: "See the code",
     href: site.github,
   },
-  { icon: MapPin, label: "Location", value: site.location, href: undefined },
+  { icon: MapPin, label: "Location", value: site.workMode, href: undefined },
 ];
 
 export default function Contact() {
@@ -129,11 +129,11 @@ export default function Contact() {
               Currently
             </p>
             <p className="mt-4 text-2xl font-bold leading-snug tracking-tight text-ink">
-              Open to internships &amp; full-stack roles
+              Open to new projects &amp; roles
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted">
-              Final-year at 1337 Coding School, based in{" "}
-              {site.location}. Comfortable working remote or on-site.
+              Freelance full-stack &amp; AI engineer, based in Paris.
+              Working remote, or on-site in Paris.
             </p>
           </div>
 
