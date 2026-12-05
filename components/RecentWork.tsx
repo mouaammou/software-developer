@@ -37,7 +37,7 @@ export default function RecentWork() {
 
       <ol className="mt-14 space-y-6 sm:mt-16 sm:space-y-8">
         {featuredProjects.map((project, i) => (
-          <li key={project.slug}>
+          <li key={project.slug} className="reveal">
             <FeaturedRow project={project} index={i} />
           </li>
         ))}
@@ -51,7 +51,7 @@ export default function RecentWork() {
           </h3>
           <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {moreProjects.map((project) => (
-              <li key={project.slug}>
+              <li key={project.slug} className="reveal">
                 <MoreCard project={project} />
               </li>
             ))}
@@ -82,7 +82,7 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
     <article
       aria-labelledby={titleId}
       style={tintStyle(project)}
-      className="group/row grid overflow-hidden rounded-[1.75rem] border border-line bg-bg-elevated transition-[border-color,box-shadow] duration-300 hover:border-muted-dim hover:shadow-card lg:grid-cols-[1.12fr_1fr]"
+      className="surface group/row grid overflow-hidden rounded-[1.75rem] border border-line transition-[border-color,box-shadow] duration-300 hover:border-[color-mix(in_oklab,var(--tint)_45%,var(--line))] hover:shadow-card lg:grid-cols-[1.12fr_1fr]"
     >
       {/* cover: a duplicate of the title link, so it's hidden from the
           accessibility tree and the tab order */}
@@ -91,7 +91,8 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
         aria-hidden="true"
         tabIndex={-1}
         className={cn(
-          "relative block min-h-72 overflow-hidden bg-[color-mix(in_oklab,var(--tint)_16%,var(--bg-elevated-2))] sm:min-h-96",
+          "relative block min-h-72 overflow-hidden bg-[color-mix(in_oklab,var(--tint)_14%,var(--bg-elevated-2))] sm:min-h-96",
+          "before:pointer-events-none before:absolute before:inset-0 before:bg-[radial-gradient(70%_60%_at_20%_0%,color-mix(in_oklab,var(--tint)_38%,transparent),transparent_70%)] before:content-['']",
           flipped && "lg:order-2",
         )}
       >
@@ -112,7 +113,7 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
 
         <h3
           id={titleId}
-          className="mt-3 text-2xl leading-snug font-bold tracking-tight text-ink sm:text-[1.7rem]"
+          className="mt-3 text-2xl leading-snug font-semibold tracking-normal text-ink sm:text-[1.7rem]"
         >
           <Link
             href={href}
@@ -159,7 +160,7 @@ function FeaturedRow({ project, index }: { project: Project; index: number }) {
           <Link
             href={href}
             aria-label={`Read the ${project.title} case study`}
-            className="group/cta inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-on-ink transition-colors duration-200 hover:bg-accent hover:text-on-accent"
+            className="cta-glow group/cta inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
           >
             Read case study
             <ArrowRight
@@ -250,9 +251,9 @@ function MoreCard({ project }: { project: Project }) {
   return (
     <article
       style={tintStyle(project)}
-      className="group/more relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-line bg-bg-elevated transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-muted-dim motion-reduce:hover:translate-y-0"
+      className="surface group/more relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-line transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-muted-dim motion-reduce:hover:translate-y-0"
     >
-      <div className="relative aspect-16/10 overflow-hidden bg-[color-mix(in_oklab,var(--tint)_16%,var(--bg-elevated-2))] pt-6 pl-6">
+      <div className="relative aspect-16/10 overflow-hidden bg-[color-mix(in_oklab,var(--tint)_14%,var(--bg-elevated-2))] bg-[radial-gradient(70%_70%_at_20%_0%,color-mix(in_oklab,var(--tint)_34%,transparent),transparent_70%)] pt-6 pl-6">
         {project.cover.kind === "screenshot" ? (
           <BrowserFrame
             src={project.cover.src}
@@ -269,7 +270,7 @@ function MoreCard({ project }: { project: Project }) {
         <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted-dim">
           {metaLine(project)}
         </p>
-        <h4 className="mt-2 text-lg font-bold leading-snug tracking-tight text-ink">
+        <h4 className="mt-2 text-lg font-bold leading-snug tracking-normal text-ink">
           {/* stretched link: the whole card opens the case study */}
           <Link
             href={`/work/${project.slug}`}

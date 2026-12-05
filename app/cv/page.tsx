@@ -39,7 +39,7 @@ export default function CvPage() {
       <article className="rounded-[1.5rem] border border-line bg-bg-elevated p-8 sm:p-12 print:rounded-none print:border-0 print:p-0 print:text-[10.5pt]">
         {/* ————— header ————— */}
         <header className="border-b border-line pb-6">
-          <h1 className="text-4xl font-black uppercase tracking-tight text-ink sm:text-5xl print:text-3xl">
+          <h1 className="text-4xl font-bold uppercase tracking-normal text-ink sm:text-5xl print:text-3xl">
             {site.name}
           </h1>
           <p className="mt-2 text-lg font-semibold text-accent">

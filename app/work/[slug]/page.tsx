@@ -64,7 +64,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
             <span aria-hidden="true" className="h-px w-6 bg-accent" />
             Case study · {String(index + 1).padStart(2, "0")}
           </p>
-          <h1 className="mt-3 max-w-4xl text-[clamp(2.25rem,6vw,4.5rem)] font-black uppercase leading-[0.95] tracking-tight text-ink">
+          <h1 className="mt-3 max-w-4xl text-[clamp(2.25rem,6vw,4.5rem)] font-bold uppercase leading-[0.95] tracking-normal text-ink">
             {project.title}
           </h1>
           <p className="mt-5 max-w-2xl text-xl leading-relaxed text-muted sm:text-2xl">
@@ -154,7 +154,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
 
           <section
             aria-labelledby="built-title"
-            className="rounded-[1.5rem] border border-line bg-bg-elevated p-7 sm:p-8"
+            className="surface rounded-[1.5rem] border border-line p-7 sm:p-8"
           >
             <h2
               id="built-title"
@@ -183,7 +183,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
           <section aria-labelledby="screens-title" className="mt-20">
             <h2
               id="screens-title"
-              className="text-[clamp(1.75rem,4vw,2.5rem)] font-black uppercase tracking-tight text-ink"
+              className="text-[clamp(1.75rem,4vw,2.5rem)] font-bold uppercase tracking-normal text-ink"
             >
               Walkthrough
             </h2>
@@ -199,7 +199,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
             <section aria-labelledby="how-title" className="mt-20">
               <h2
                 id="how-title"
-                className="text-[clamp(1.75rem,4vw,2.5rem)] font-black uppercase tracking-tight text-ink"
+                className="text-[clamp(1.75rem,4vw,2.5rem)] font-bold uppercase tracking-normal text-ink"
               >
                 How it works
               </h2>
@@ -219,7 +219,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
         {/* ————— next ————— */}
         <nav
           aria-label="More case studies"
-          className="mt-20 flex flex-col gap-6 rounded-[1.5rem] border border-line bg-bg-elevated p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9"
+          className="surface mt-20 flex flex-col gap-6 rounded-[1.5rem] border border-line p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9"
         >
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-dim">

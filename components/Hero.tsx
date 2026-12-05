@@ -42,6 +42,10 @@ export default function Hero() {
             />
           </svg>
 
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-6 -z-10 rounded-[40px] bg-[radial-gradient(60%_60%_at_50%_40%,color-mix(in_oklab,var(--accent)_35%,transparent),transparent_70%)] blur-2xl"
+          />
           <Image
             src="/portrait.webp"
             alt={`Portrait of ${site.name}`}
@@ -50,7 +54,7 @@ export default function Hero() {
             preload
             // the slot is ~420px in the lg two-column layout, ≤300px below it
             sizes="(min-width: 1024px) 420px, 300px"
-            className="aspect-[4/5] w-full rounded-[24px] border border-line object-cover shadow-float"
+            className="aspect-[4/5] w-full rounded-[24px] border border-line object-cover shadow-card"
           />
 
           <p className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-line bg-bg/90 px-3 py-1.5 text-xs font-semibold text-ink backdrop-blur-sm">
@@ -69,10 +73,12 @@ export default function Hero() {
 
           <h1
             id="hero-title"
-            className="mt-3 text-[clamp(3rem,8.5vw,6rem)] font-black uppercase leading-[0.88] tracking-tight"
+            className="mt-3 text-[clamp(2.75rem,7vw,5.25rem)] font-bold uppercase leading-[0.92] tracking-normal"
           >
             <span className="block text-ink">Full-stack</span>
-            <span className="block text-accent">&amp; AI</span>
+            <span className="block bg-linear-to-r from-accent to-[color-mix(in_oklab,var(--accent)_55%,var(--accent-2))] bg-clip-text text-transparent">
+              &amp; AI
+            </span>
             <span className="block text-transparent [-webkit-text-stroke:1.5px_var(--outline)]">
               Engineer
             </span>
@@ -103,7 +109,7 @@ export default function Hero() {
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <a
               href="#work"
-              className="group inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-base font-semibold text-on-ink transition-colors duration-200 hover:bg-accent hover:text-on-accent"
+              className="cta-glow group inline-flex items-center gap-2 rounded-full px-7 py-4 text-base font-semibold"
             >
               See case studies
               <ArrowRight
@@ -146,13 +152,13 @@ export default function Hero() {
       </div>
 
       {/* proof strip — numbers counted from the data files */}
-      <dl className="relative z-10 mx-auto mt-16 grid max-w-6xl grid-cols-3 divide-x divide-line rounded-[1.5rem] border border-line bg-bg-elevated/80 backdrop-blur-sm sm:mt-20">
+      <dl className="surface relative z-10 mx-auto mt-16 grid max-w-6xl grid-cols-3 divide-x divide-line rounded-[1.5rem] border border-line sm:mt-20">
         {proof.map(({ value, label }) => (
           <div key={label} className="flex flex-col-reverse gap-1 px-4 py-5 sm:px-8 sm:py-7">
             <dt className="text-xs font-medium leading-snug text-muted sm:text-sm">
               {label}
             </dt>
-            <dd className="text-2xl font-black tracking-tight text-ink tabular-nums sm:text-4xl">
+            <dd className="font-display text-2xl font-semibold text-ink tabular-nums sm:text-4xl">
               {value}
             </dd>
           </div>

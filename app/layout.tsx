@@ -20,6 +20,17 @@ const satoshi = localFont({
   display: "swap",
 });
 
+/** Headings. Self-hosted from Fontshare (ITF Free Font License). */
+const clash = localFont({
+  src: [
+    { path: "./fonts/clash-display/ClashDisplay-Medium.woff2", weight: "500" },
+    { path: "./fonts/clash-display/ClashDisplay-Semibold.woff2", weight: "600" },
+    { path: "./fonts/clash-display/ClashDisplay-Bold.woff2", weight: "700" },
+  ],
+  variable: "--font-clash",
+  display: "swap",
+});
+
 const title = `${site.name} — ${site.role}`;
 const description = `${site.pitch} Open to ${site.lookingFor}.`;
 
@@ -56,10 +67,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f7f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#121211" },
-  ],
+  // dark is the default theme; lib/theme.ts updates this if a visitor
+  // switches to light
+  themeColor: "#0b0a09",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -68,7 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // otherwise report as a mismatch on this one element
     <html
       lang="en"
-      className={`h-full antialiased ${satoshi.variable}`}
+      className={`dark h-full antialiased ${satoshi.variable} ${clash.variable}`}
       suppressHydrationWarning
     >
       <head>

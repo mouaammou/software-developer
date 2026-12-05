@@ -27,26 +27,39 @@
      so it needs 3:1 against --bg */
   --outline: #928f88;
   --font-body: var(--font-satoshi), "Satoshi", -apple-system, sans-serif;
+  --font-heading: var(--font-clash), "Clash Display", var(--font-body);
+  /* depth: a lit top edge and a soft drop for every raised surface */
+  --edge-light: rgb(255 255 255 / 0.9);
+  --drop: 0 1px 2px rgb(0 0 0 / 0.04), 0 18px 40px -24px rgb(0 0 0 / 0.25);
+  --drop-lift: 0 2px 4px rgb(0 0 0 / 0.05), 0 30px 60px -28px rgb(0 0 0 / 0.35);
+  --page-glow: 10%;
+  --grain: 0.035;
   color-scheme: light;
 }
 
-/* Dark theme — warm near-black, so the orange and lime keep their character.
-   Every text token re-checked for AA against --bg and both elevations. */
+/* Dark theme, the default: deep warm near-black so the orange and lime
+   glow rather than sit flat. Every text token re-checked for AA against
+   --bg and both elevations. */
 .dark {
-  --bg: #121211;
-  --bg-elevated: #1b1b19;
-  --bg-elevated-2: #262523;
-  --ink: #f2f0ec;
-  --on-ink: #121211;
-  --muted: #aaa69e;
-  --muted-dim: #8f8b83;
-  --line: #2e2d2a;
-  --accent: #f2692e;
-  --on-accent: #121211;
-  --outline: #6e6a63;
-  /* the lime wash turns muddy over near-black at light-theme strength */
-  --glow-lime: 8%;
-  --glow-accent: 12%;
+  --bg: #0b0a09;
+  --bg-elevated: #141311;
+  --bg-elevated-2: #1d1b18;
+  --ink: #f5f2ec;
+  --on-ink: #0b0a09;
+  --muted: #aba69d;
+  --muted-dim: #8d887f;
+  --line: #2a2724;
+  --accent: #ff6a2b;
+  --on-accent: #0b0a09;
+  --outline: #6f6a62;
+  --glow-lime: 9%;
+  --glow-accent: 22%;
+  --edge-light: rgb(255 255 255 / 0.07);
+  --drop: 0 1px 2px rgb(0 0 0 / 0.5), 0 24px 50px -28px rgb(0 0 0 / 0.9);
+  --drop-lift: 0 2px 6px rgb(0 0 0 / 0.5), 0 40px 80px -30px rgb(0 0 0 / 1),
+    0 0 0 1px color-mix(in oklab, var(--accent) 18%, transparent);
+  --page-glow: 16%;
+  --grain: 0.06;
   color-scheme: dark;
 }
 
@@ -64,11 +77,12 @@
   --color-accent-2: var(--accent-2);
   --color-on-accent-2: var(--on-accent-2);
   --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
 
   /* the one elevation step in the system: a card lifting under the cursor.
      Tinted with black at low strength so it stays soft on the off-white
      canvas and still reads on the dark one. */
-  --shadow-card: 0 18px 40px -24px rgb(0 0 0 / 0.35);
+  --shadow-card: var(--drop-lift);
   /* floating chrome: the nav pill, the portrait, the palette */
   --shadow-float: 0 8px 30px rgb(0 0 0 / 0.1);
 }
@@ -88,6 +102,47 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-body);
+  }
+
+  /* headings in Clash Display: tighter tracking suits its wide caps */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    /* Clash stops at 700: never let the browser fake a heavier cut */
+    font-synthesis: none;
+    /* Clash's word space is very narrow; open it up so lines read as words */
+    word-spacing: 0.14em;
+  }
+
+  /* page atmosphere, behind everything: two soft brand glows that stay put
+     while the content scrolls over them, and a fine grain that keeps large
+     dark areas from banding */
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  body::before {
+    background:
+      radial-gradient(
+        60% 50% at 100% 0%,
+        color-mix(in oklab, var(--accent) var(--page-glow), transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        50% 45% at 0% 100%,
+        color-mix(in oklab, var(--accent-2) calc(var(--page-glow) * 0.5), transparent),
+        transparent 70%
+      );
+  }
+  body::after {
+    opacity: var(--grain);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   ::selection {
@@ -203,6 +258,11 @@
     color-scheme: light;
   }
 
+  body::before,
+  body::after {
+    display: none;
+  }
+
   /* everything is sized in rem, so this scales the whole CV down to fit
      a single A4 page */
   html {
@@ -221,6 +281,56 @@
   @keyframes flow {
     to {
       stroke-dashoffset: -22;
+    }
+  }
+}
+
+/* A raised surface: lit from above (a faint gradient and a highlight on the
+   top edge) with a soft drop below. Used for every card. */
+@utility surface {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--ink) 3%, var(--bg-elevated)),
+      var(--bg-elevated) 60%
+    );
+  box-shadow:
+    inset 0 1px 0 var(--edge-light),
+    var(--drop);
+}
+
+/* The main call to action: accent fill with a glow that grows on hover. */
+@utility cta-glow {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 10px 30px -10px color-mix(in oklab, var(--accent) 70%, transparent);
+  transition:
+    box-shadow 200ms ease-out,
+    transform 200ms ease-out;
+  &:hover {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      0 14px 44px -8px color-mix(in oklab, var(--accent) 90%, transparent);
+    transform: translateY(-1px);
+  }
+}
+
+/* Scroll reveal: rises in as it enters the viewport. Scroll-driven, so no
+   JavaScript; browsers without view timelines just show it. */
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
     }
   }
 }

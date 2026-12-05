@@ -33,7 +33,7 @@ export default function SectionHeading({
 
       <h2
         id={id}
-        className="mt-3 text-[clamp(2rem,5.2vw,3.25rem)] font-black uppercase leading-[0.95] tracking-tight"
+        className="mt-3 text-[clamp(2rem,5.2vw,3.25rem)] font-bold uppercase leading-[0.95] tracking-normal"
       >
         {lines.map((line, i) => (
           <span

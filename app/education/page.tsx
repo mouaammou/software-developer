@@ -32,7 +32,7 @@ export default function EducationPage() {
             <span aria-hidden="true" className="h-px w-6 bg-accent" />
             Education
           </p>
-          <h1 className="mt-3 max-w-4xl text-[clamp(2.25rem,6vw,4.5rem)] font-black uppercase leading-[0.95] tracking-tight text-ink">
+          <h1 className="mt-3 max-w-4xl text-[clamp(2.25rem,6vw,4.5rem)] font-bold uppercase leading-[0.95] tracking-normal text-ink">
             Learning by shipping
           </h1>
           <p className="mt-5 max-w-2xl text-xl leading-relaxed text-muted sm:text-2xl">
@@ -46,12 +46,12 @@ export default function EducationPage() {
             {education.map((school) => (
               <li
                 key={school.id}
-                className="rounded-[1.5rem] border border-line bg-bg-elevated p-6 sm:p-7"
+                className="surface rounded-[1.5rem] border border-line p-6 sm:p-7"
               >
                 <p className="font-mono text-xs font-semibold uppercase tracking-wide text-muted-dim">
                   {school.period}
                 </p>
-                <h2 className="mt-1.5 text-xl font-bold tracking-tight text-ink">
+                <h2 className="mt-1.5 text-xl font-bold tracking-normal text-ink">
                   {school.org}
                 </h2>
                 <p className="mt-0.5 text-base font-medium text-accent">
