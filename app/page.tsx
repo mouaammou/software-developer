@@ -1,9 +1,10 @@
 import Hero from "@/components/home/Hero";
 import Work from "@/components/home/Work";
 import About from "@/components/home/About";
+import Founders from "@/components/home/Founders";
 import Contact from "@/components/home/Contact";
 import { site } from "@/components/site.data";
-import { projects } from "@/components/projects.data";
+import { featuredProjects as projects } from "@/components/projects.data";
 import { education } from "@/components/experience.data";
 
 /**
@@ -50,6 +51,7 @@ export default function Home() {
       <Hero />
       <Work />
       <About />
+      <Founders />
       <Contact />
     </main>
   );

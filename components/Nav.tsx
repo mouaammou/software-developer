@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 const links = [
   { id: "work", label: "Work" },
   { id: "about", label: "About" },
+  { id: "founders", label: "For founders" },
 ];
 
 /**

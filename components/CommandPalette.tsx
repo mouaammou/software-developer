@@ -43,6 +43,7 @@ type Command = {
 const sections = [
   { id: "work", label: "Work" },
   { id: "about", label: "About & experience" },
+  { id: "founders", label: "For founders: app audit" },
   { id: "contact", label: "Contact" },
 ];
 

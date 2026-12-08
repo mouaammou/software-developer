@@ -18,13 +18,13 @@ export type Role = {
 export const experience: Role[] = [
   {
     id: "ai-games",
-    org: "Builblox",
-    role: "Full-Stack AI Engineer · Freelance",
+    org: "Confidential AI startup",
+    role: "Full-Stack AI Engineer · Freelance via Upwork",
     period: "Jan 2026 – now",
     summary:
       "AI agents that generate Roblox games from text prompts, an MCP server that lets them act inside Roblox Studio, and the backend, plugin and web app around them. I debug the pipeline end to end and write the design notes and progress reports for the founders.",
     short: "AI agents and an MCP server that build Roblox games from a prompt.",
-    caseStudy: "builblox",
+    caseStudy: "ai-game-generator",
   },
   {
     id: "exchange",
