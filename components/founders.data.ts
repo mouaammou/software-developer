@@ -5,46 +5,72 @@
 
 export const builders = ["Lovable", "Bolt", "v0", "Cursor", "Replit"];
 
-/** What founders see, and what's actually wrong underneath. */
-export const pains = [
+export type PainIcon = "login" | "data" | "payment" | "deploy" | "oauth" | "silent";
+
+/**
+ * What founders see, what it costs them, and what's actually wrong.
+ * The cost is the hook: founders feel lost users and lost money before
+ * they care about sessions or webhooks.
+ */
+export const pains: { icon: PainIcon; cost: string; symptom: string; cause: string }[] = [
   {
-    symptom: "Login works, then sends users back to sign-in.",
+    icon: "login",
+    cost: "Lost signups",
+    symptom: "Users log in, then land back on the sign-in page.",
     cause: "The Supabase session isn't refreshed on the server.",
   },
   {
-    symptom: "One user can read another user's data.",
-    cause: "Row-level security (RLS) is off, or a policy lets every request through.",
+    icon: "data",
+    cost: "Data exposed",
+    symptom: "Anyone can read your users' data.",
+    cause: "Row-level security is off, or a policy lets every request through.",
   },
   {
-    symptom: "The customer paid, but the app still says Free.",
-    cause: "The Stripe webhook isn't verified or never updates the database.",
+    icon: "payment",
+    cost: "Lost revenue",
+    symptom: "Customers pay, and the app still says Free.",
+    cause: "The Stripe webhook isn't verified, so your database never hears about it.",
   },
   {
-    symptom: "Works on localhost, 500 error on Vercel.",
-    cause: "Missing environment variables, or a server key used in the browser.",
+    icon: "deploy",
+    cost: "Launch blocked",
+    symptom: "Perfect on localhost. 500 error on Vercel.",
+    cause: "Missing environment variables, or a server key shipped to the browser.",
   },
   {
-    symptom: "Google sign-in or password reset loops.",
+    icon: "oauth",
+    cost: "Locked-out users",
+    symptom: "Google sign-in and password reset go in circles.",
     cause: "Callback and redirect URLs don't match between the app and Supabase.",
   },
   {
-    symptom: "Edge functions and API calls fail silently.",
+    icon: "silent",
+    cost: "Invisible bugs",
+    symptom: "Things fail, and nothing tells you why.",
     cause: "Secrets missing in production, and errors swallowed instead of logged.",
   },
 ];
 
-export const steps = [
+export type StepIcon = "audit" | "fix" | "retainer";
+
+export const steps: { icon: StepIcon; title: string; body: string; get: string }[] = [
   {
+    icon: "audit",
     title: "Fixed-price audit",
-    body: "I review your codebase, database, RLS policies and auth flow, then send a clear report: every security risk and bug, ranked by priority.",
+    body: "I go through your codebase, database, RLS policies and auth flow.",
+    get: "A clear report: every security risk and bug, ranked by priority.",
   },
   {
+    icon: "fix",
     title: "Fix & stabilize sprint",
-    body: "I repair auth, write and test RLS policies for each user role, clean up the schema, connect payments, and deploy to production with CI/CD.",
+    body: "I repair auth, write and test RLS for each user role, clean up the schema and connect payments.",
+    get: "An app that works in production, deployed with CI/CD.",
   },
   {
+    icon: "retainer",
     title: "Monthly retainer",
     body: "Optional. Maintenance, new features and AI features: LLM integrations, AI agents, MCP.",
+    get: "An engineer who already knows your app.",
   },
 ];
 
