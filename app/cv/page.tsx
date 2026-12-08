@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import PrintButton from "@/components/PrintButton";
 import { site, skills } from "@/components/site.data";
-import { getProject, moreProjects } from "@/components/projects.data";
+import { getProject, projects } from "@/components/projects.data";
 import { education, experience } from "@/components/experience.data";
 import { nodes } from "@/components/cursus.data";
 
@@ -19,6 +19,11 @@ export const metadata: Metadata = {
  * never drift out of date. Styled for screen and for print: "Download PDF"
  * opens the print dialog, where "Save as PDF" produces the file.
  */
+/** Projects already covered by a role in Experience aren't listed twice. */
+const experienceSlugs = new Set(
+  experience.map((r) => r.caseStudy).filter((s): s is string => Boolean(s)),
+);
+
 export default function CvPage() {
   const cursus = nodes.filter((n) => n.tone !== "secondary").map((n) => n.name);
   const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
@@ -94,7 +99,9 @@ export default function CvPage() {
         {/* ————— other projects ————— */}
         <CvSection title="Other projects">
           <ul className="space-y-1.5 text-sm leading-relaxed text-muted">
-            {moreProjects.map((p) => (
+            {projects
+              .filter((p) => !experienceSlugs.has(p.slug))
+              .map((p) => (
               <li key={p.slug} className="break-inside-avoid">
                 <span className="font-semibold text-ink">{p.title}</span>
                 {" · "}

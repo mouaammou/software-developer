@@ -41,13 +41,9 @@ type Command = {
 };
 
 const sections = [
-  { id: "problems", label: "Common problems" },
-  { id: "security", label: "Is your data exposed?" },
-  { id: "process", label: "How it works" },
-  { id: "audit", label: "The audit" },
-  { id: "proof", label: "Proof" },
-  { id: "faq", label: "FAQ" },
-  { id: "contact", label: "Book an audit" },
+  { id: "work", label: "Work" },
+  { id: "about", label: "About & experience" },
+  { id: "contact", label: "Contact" },
 ];
 
 /**

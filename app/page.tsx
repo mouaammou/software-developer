@@ -1,18 +1,14 @@
-import Hero from "@/components/landing/Hero";
-import Problems from "@/components/landing/Problems";
-import RlsWarning from "@/components/landing/RlsWarning";
-import Process from "@/components/landing/Process";
-import AuditOffer from "@/components/landing/AuditOffer";
-import Proof from "@/components/landing/Proof";
-import About from "@/components/landing/About";
-import Faq from "@/components/landing/Faq";
-import FinalCta from "@/components/landing/FinalCta";
+import Hero from "@/components/home/Hero";
+import Work from "@/components/home/Work";
+import About from "@/components/home/About";
+import Contact from "@/components/home/Contact";
 import { site } from "@/components/site.data";
-import { faqs } from "@/components/offer.data";
+import { projects } from "@/components/projects.data";
+import { education } from "@/components/experience.data";
 
 /**
- * schema.org: the person, the service they sell, and the FAQ, so search
- * results can show the offer and the answers directly.
+ * schema.org: the person, and the projects as a list of their work, so
+ * search engines can connect the site, the profiles and each case study.
  */
 const jsonLd = [
   {
@@ -25,31 +21,18 @@ const jsonLd = [
     description: site.pitch,
     email: `mailto:${site.email}`,
     address: { "@type": "PostalAddress", addressLocality: "Paris", addressCountry: "FR" },
+    alumniOf: education.map((s) => ({ "@type": "EducationalOrganization", name: s.org })),
     sameAs: [site.github, site.linkedin],
   },
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: `${site.name}: AI-built app audit & fixes`,
-    url: site.url,
-    description: site.pitch,
-    areaServed: "Worldwide",
-    serviceType: [
-      "Supabase security audit",
-      "Row-level security (RLS) policies",
-      "Supabase auth fixes",
-      "Stripe webhook integration",
-      "Next.js production deployment",
-    ],
-    provider: { "@type": "Person", name: site.name },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map(({ q, a }) => ({
-      "@type": "Question",
-      name: q,
-      acceptedAnswer: { "@type": "Answer", text: a },
+    "@type": "ItemList",
+    name: `Projects by ${site.name}`,
+    itemListElement: projects.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${site.url}/work/${p.slug}`,
+      name: p.title,
     })),
   },
 ];
@@ -65,14 +48,9 @@ export default function Home() {
         }}
       />
       <Hero />
-      <Problems />
-      <RlsWarning />
-      <Process />
-      <AuditOffer />
-      <Proof />
+      <Work />
       <About />
-      <Faq />
-      <FinalCta />
+      <Contact />
     </main>
   );
 }

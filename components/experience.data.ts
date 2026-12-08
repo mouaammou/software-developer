@@ -9,6 +9,8 @@ export type Role = {
   role: string;
   period: string;
   summary: string;
+  /** one line for the home page; the full summary feeds the CV */
+  short: string;
   /** slug in projects.data.ts */
   caseStudy?: string;
 };
@@ -16,12 +18,13 @@ export type Role = {
 export const experience: Role[] = [
   {
     id: "ai-games",
-    org: "Confidential AI startup",
+    org: "Builblox",
     role: "Full-Stack AI Engineer · Freelance",
     period: "Jan 2026 – now",
     summary:
       "AI agents that generate Roblox games from text prompts, an MCP server that lets them act inside Roblox Studio, and the backend, plugin and web app around them. I debug the pipeline end to end and write the design notes and progress reports for the founders.",
-    caseStudy: "ai-roblox-game-generator",
+    short: "AI agents and an MCP server that build Roblox games from a prompt.",
+    caseStudy: "builblox",
   },
   {
     id: "exchange",
@@ -30,6 +33,7 @@ export const experience: Role[] = [
     period: "Mar 2025 – Dec 2025",
     summary:
       "Built the school's management platform end to end for students, teachers and admins: requirements, PostgreSQL schema, real-time dashboards and a Moodle sync that replaced manual enrolment. Also shipped the bilingual public website.",
+    short: "Built the school's management platform end to end, plus its bilingual website.",
     caseStudy: "exchange-lab-dashboard",
   },
   {
@@ -40,6 +44,7 @@ export const experience: Role[] = [
     period: "Jun 2025 – Sep 2025",
     summary:
       "An AI agent that generates themes and interface code, built into a SaaS with accounts, subscriptions, payments and per-customer usage tracking.",
+    short: "An AI theme generator shipped as a SaaS with plans, billing and usage limits.",
     caseStudy: "codro-ai-theme-generator",
   },
   {
@@ -49,6 +54,7 @@ export const experience: Role[] = [
     period: "Jan 2024 – Nov 2024",
     summary:
       "Owned the onboarding data pipeline: customer websites crawled with Firecrawl, made reliable on unstable sources with retries and fallbacks, then cleaned into structured data for the AI product. Debugged production issues directly with the founders.",
+    short: "The onboarding pipeline that turned customer websites into data for the AI.",
     caseStudy: "wini-ai-data-pipeline",
   },
   {
@@ -59,6 +65,7 @@ export const experience: Role[] = [
     period: "Internship",
     summary:
       "First professional engineering environment: working inside an established team, turning internal requirements into working software.",
+    short: "First professional team: internal requirements turned into working software.",
   },
 ];
 

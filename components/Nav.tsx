@@ -3,14 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { site, auditHref } from "./site.data";
+import { site } from "./site.data";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { id: "problems", label: "Problems" },
-  { id: "process", label: "How it works" },
-  { id: "proof", label: "Proof" },
-  { id: "faq", label: "FAQ" },
+  { id: "work", label: "Work" },
+  { id: "about", label: "About" },
 ];
 
 /**
@@ -58,7 +56,7 @@ export default function Nav() {
           {site.name}
         </Link>
 
-        <nav aria-label="Primary" className="hidden md:block">
+        <nav aria-label="Primary" className="ml-auto hidden sm:block">
           <ul className="flex items-center gap-1">
             {links.map(({ id, label }) => (
               <li key={id}>
@@ -78,13 +76,9 @@ export default function Nav() {
           </ul>
         </nav>
 
-        <a
-          href={auditHref}
-          {...(auditHref.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-          className="cta shrink-0 px-4 py-2.5 text-sm"
-        >
-          Book an audit
-        </a>
+        <Link href="/#contact" className="cta shrink-0 px-4 py-2.5 text-sm">
+          Let&apos;s talk
+        </Link>
       </div>
     </header>
   );

@@ -128,7 +128,7 @@ export async function renderShareImage({
             <div style={{ fontSize: 28, fontWeight: 900 }}>{footer}</div>
           </div>
           <div style={{ fontSize: 22, fontWeight: 700, color: "#a7afc4" }}>
-            Supabase · Next.js · Stripe · Vercel
+            Next.js · Node.js · Supabase · AI agents
           </div>
         </div>
       </div>
