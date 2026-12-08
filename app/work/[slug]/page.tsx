@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import CaseStudyGallery from "@/components/CaseStudyGallery";
-import ProjectIllustration from "@/components/ProjectIllustration";
 import { ExternalLink, actionPill } from "@/components/ProjectActions";
 import { getProject, isRepositoryUrl, projects } from "@/components/projects.data";
 import { cn } from "@/lib/utils";
@@ -64,7 +62,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
             <span aria-hidden="true" className="h-px w-6 bg-accent" />
             Case study · {String(index + 1).padStart(2, "0")}
           </p>
-          <h1 className="mt-3 max-w-4xl text-[clamp(2.25rem,6vw,4.5rem)] font-bold uppercase leading-[0.95] tracking-normal text-ink">
+          <h1 className="mt-3 max-w-4xl headline text-[clamp(2.25rem,6vw,4.25rem)] text-ink">
             {project.title}
           </h1>
           <p className="mt-5 max-w-2xl text-xl leading-relaxed text-muted sm:text-2xl">
@@ -154,7 +152,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
 
           <section
             aria-labelledby="built-title"
-            className="surface rounded-[1.5rem] border border-line p-7 sm:p-8"
+            className="paper rounded-[1.5rem] border border-line p-7 sm:p-8"
           >
             <h2
               id="built-title"
@@ -183,7 +181,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
           <section aria-labelledby="screens-title" className="mt-20">
             <h2
               id="screens-title"
-              className="text-[clamp(1.75rem,4vw,2.5rem)] font-bold uppercase tracking-normal text-ink"
+              className="headline text-[clamp(1.75rem,4vw,2.5rem)] text-ink"
             >
               Walkthrough
             </h2>
@@ -194,32 +192,12 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
               <CaseStudyGallery project={project} />
             </div>
           </section>
-        ) : (
-          project.cover.kind === "illustration" && (
-            <section aria-labelledby="how-title" className="mt-20">
-              <h2
-                id="how-title"
-                className="text-[clamp(1.75rem,4vw,2.5rem)] font-bold uppercase tracking-normal text-ink"
-              >
-                How it works
-              </h2>
-              <div
-                style={{ "--tint": project.tint } as CSSProperties}
-                className="mt-8 rounded-[1.5rem] border border-line bg-[color-mix(in_oklab,var(--tint)_16%,var(--bg-elevated-2))] p-6 sm:p-10"
-              >
-                <ProjectIllustration
-                  name={project.cover.name}
-                  className="mx-auto w-full max-w-3xl"
-                />
-              </div>
-            </section>
-          )
-        )}
+        ) : null}
 
         {/* ————— next ————— */}
         <nav
           aria-label="More case studies"
-          className="surface mt-20 flex flex-col gap-6 rounded-[1.5rem] border border-line p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9"
+          className="paper mt-20 flex flex-col gap-6 rounded-[1.5rem] border border-line p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9"
         >
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-dim">

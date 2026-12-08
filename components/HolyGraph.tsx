@@ -148,7 +148,7 @@ export default function HolyGraph() {
         {/* ————— Detail panel ————— */}
         <aside
           aria-live="polite"
-          className="surface relative flex flex-col self-start overflow-hidden rounded-[1.5rem] border border-line p-6 sm:p-7 lg:sticky lg:top-28"
+          className="paper relative flex flex-col self-start overflow-hidden rounded-[1.5rem] border border-line p-6 sm:p-7 lg:sticky lg:top-28"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-accent">
@@ -165,7 +165,7 @@ export default function HolyGraph() {
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-dim">
                 Orbit {activeNode.ring === 0 ? "core" : activeNode.ring}
               </p>
-              <h3 className="mt-2 wrap-break-word text-2xl font-bold uppercase leading-tight tracking-normal text-ink sm:text-3xl">
+              <h3 className="mt-2 wrap-break-word text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl">
                 {activeNode.name}
               </h3>
             </div>
@@ -224,7 +224,7 @@ export default function HolyGraph() {
         </aside>
 
         {/* ————— Graph ————— */}
-        <div className="surface flex flex-col overflow-hidden rounded-[1.5rem] border border-line">
+        <div className="paper flex flex-col overflow-hidden rounded-[1.5rem] border border-line">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-4 sm:px-6">
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-muted">
               <GitBranch size={13} className="text-accent" />

@@ -3,106 +3,89 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Command } from "lucide-react";
-import OrbitMark from "./OrbitMark";
-import ThemeToggle from "./ThemeToggle";
-import { OPEN_PALETTE_EVENT } from "./CommandPalette";
+import { site, auditHref } from "./site.data";
+import { cn } from "@/lib/utils";
 
-/* `short` is shown below `sm`: four full labels plus the controls don't fit
-   a phone-width bar without wrapping onto two lines. */
 const links = [
-  { id: "work", label: "Work", short: "Work" },
-  { id: "experience", label: "Experience", short: "Exp." },
-  { id: "services", label: "Services", short: "Services" },
-  { id: "contact", label: "Contact", short: "Contact" },
+  { id: "problems", label: "Problems" },
+  { id: "process", label: "How it works" },
+  { id: "proof", label: "Proof" },
+  { id: "faq", label: "FAQ" },
 ];
 
-const chip =
-  "flex h-11 shrink-0 items-center justify-center rounded-full border border-line bg-bg-elevated/85 text-ink shadow-float backdrop-blur-md transition-colors duration-200 hover:text-accent";
-
+/**
+ * Sticky header. Transparent over the navy hero, then a frosted light bar
+ * once the page scrolls, so it always reads against what's behind it.
+ */
 export default function Nav() {
   const pathname = usePathname();
   const onHome = pathname === "/";
-  const [active, setActive] = useState("top");
+  const [scrolled, setScrolled] = useState(false);
 
-  /* Scroll-spy: highlight whichever section owns the upper third of the
-     viewport. One observer for every section, no scroll listener. Only the
-     home page has these sections. */
   useEffect(() => {
-    if (!onHome) return;
-    const ids = ["top", ...links.map((l) => l.id)];
-    const sections = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(visible.target.id);
-      },
-      { rootMargin: "-20% 0px -65% 0px", threshold: [0, 0.25, 0.5, 1] },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [onHome]);
-
-  // On other pages the links lead home; a case study counts as "Work",
-  // the education page as "Experience".
-  const current = onHome
-    ? active
-    : pathname.startsWith("/work/")
-      ? "work"
-      : pathname === "/education"
-        ? "experience"
-        : null;
+  // over the dark hero only on the home page, before scrolling
+  const overDark = onHome && !scrolled;
 
   return (
-    <header className="fixed inset-x-0 top-4 z-50 flex items-center justify-center gap-2 px-3 sm:top-6 sm:gap-3 sm:px-4 print:hidden">
-      <Link
-        href="/#top"
-        aria-label={onHome ? "Back to top" : "Home"}
-        aria-current={current === "top" ? "true" : undefined}
-        className={`${chip} hidden w-11 sm:flex`}
-      >
-        <OrbitMark className="h-6 w-6" />
-      </Link>
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 print:hidden",
+        overDark
+          ? "border-b border-transparent"
+          : "border-b border-line bg-bg/85 shadow-[0_8px_30px_-20px_rgb(12_19_41/0.35)] backdrop-blur-lg",
+      )}
+    >
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6 sm:h-[4.5rem]">
+        <Link
+          href="/#top"
+          className={cn(
+            "flex items-center gap-2.5 text-base font-bold tracking-tight",
+            overDark ? "text-white" : "text-ink",
+          )}
+        >
+          <span
+            aria-hidden="true"
+            className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-sm font-extrabold text-on-brand"
+          >
+            MO
+          </span>
+          {site.name}
+        </Link>
 
-      <nav aria-label="Primary">
-        <ul className="flex items-center gap-0.5 rounded-full border border-line bg-bg-elevated/85 p-1 shadow-float backdrop-blur-md">
-          {links.map(({ id, label, short }) => {
-            const isActive = current === id;
-            return (
+        <nav aria-label="Primary" className="hidden md:block">
+          <ul className="flex items-center gap-1">
+            {links.map(({ id, label }) => (
               <li key={id}>
                 <Link
                   href={`/#${id}`}
-                  aria-current={isActive ? "true" : undefined}
-                  className={`block whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-medium transition-colors duration-200 sm:px-4 sm:text-sm ${
-                    isActive ? "bg-ink text-on-ink" : "text-muted hover:text-ink"
-                  }`}
+                  className={cn(
+                    "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                    overDark
+                      ? "text-white/75 hover:text-white"
+                      : "text-muted hover:text-ink",
+                  )}
                 >
-                  <span className="sm:hidden">{short}</span>
-                  <span className="hidden sm:inline">{label}</span>
+                  {label}
                 </Link>
               </li>
-            );
-          })}
-        </ul>
-      </nav>
+            ))}
+          </ul>
+        </nav>
 
-      <button
-        type="button"
-        onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
-        aria-label="Open command palette"
-        aria-keyshortcuts="Control+K Meta+K"
-        className={`${chip} hidden cursor-pointer gap-1.5 px-4 text-sm font-semibold text-muted md:flex`}
-      >
-        <Command size={14} strokeWidth={2.25} />K
-      </button>
-
-      <ThemeToggle />
+        <a
+          href={auditHref}
+          {...(auditHref.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+          className="cta shrink-0 px-4 py-2.5 text-sm"
+        >
+          Book an audit
+        </a>
+      </div>
     </header>
   );
 }

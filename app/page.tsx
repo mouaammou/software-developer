@@ -1,39 +1,58 @@
-import Hero from "@/components/Hero";
-import RecentWork from "@/components/RecentWork";
-import Experience from "@/components/Experience";
-import Services from "@/components/Services";
-import OpenSource from "@/components/OpenSource";
-import Contact from "@/components/Contact";
+import Hero from "@/components/landing/Hero";
+import Problems from "@/components/landing/Problems";
+import RlsWarning from "@/components/landing/RlsWarning";
+import Process from "@/components/landing/Process";
+import AuditOffer from "@/components/landing/AuditOffer";
+import Proof from "@/components/landing/Proof";
+import About from "@/components/landing/About";
+import Faq from "@/components/landing/Faq";
+import FinalCta from "@/components/landing/FinalCta";
 import { site } from "@/components/site.data";
-import { education } from "@/components/experience.data";
-
-/** Re-fetch the GitHub stats in OpenSource at most once a day. */
-export const revalidate = 86400;
+import { faqs } from "@/components/offer.data";
 
 /**
- * schema.org Person, so search engines can tie the site to the GitHub and
- * LinkedIn profiles. Every value comes from the data files.
+ * schema.org: the person, the service they sell, and the FAQ, so search
+ * results can show the offer and the answers directly.
  */
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  url: site.url,
-  image: `${site.url}/portrait.webp`,
-  jobTitle: site.role,
-  description: site.pitch,
-  email: `mailto:${site.email}`,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: site.location.split(",")[0],
-    addressCountry: "FR",
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: site.name,
+    url: site.url,
+    image: `${site.url}/portrait.webp`,
+    jobTitle: site.role,
+    description: site.pitch,
+    email: `mailto:${site.email}`,
+    address: { "@type": "PostalAddress", addressLocality: "Paris", addressCountry: "FR" },
+    sameAs: [site.github, site.linkedin],
   },
-  alumniOf: {
-    "@type": "EducationalOrganization",
-    name: education[0]?.org,
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: `${site.name}: AI-built app audit & fixes`,
+    url: site.url,
+    description: site.pitch,
+    areaServed: "Worldwide",
+    serviceType: [
+      "Supabase security audit",
+      "Row-level security (RLS) policies",
+      "Supabase auth fixes",
+      "Stripe webhook integration",
+      "Next.js production deployment",
+    ],
+    provider: { "@type": "Person", name: site.name },
   },
-  sameAs: [site.github, site.linkedin],
-};
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  },
+];
 
 export default function Home() {
   return (
@@ -42,15 +61,18 @@ export default function Home() {
         type="application/ld+json"
         // escape "<" so no value can ever close the script tag early
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
       <Hero />
-      <RecentWork />
-      <Experience />
-      <Services />
-      <OpenSource />
-      <Contact />
+      <Problems />
+      <RlsWarning />
+      <Process />
+      <AuditOffer />
+      <Proof />
+      <About />
+      <Faq />
+      <FinalCta />
     </main>
   );
 }

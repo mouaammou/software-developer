@@ -18,22 +18,31 @@ const fonts = Promise.all(
   })),
 );
 
-/** The brand's orbit mark, inline (the renderer only takes markup). */
-function Orbit({ size }: { size: number }) {
+/** The "MO" monogram, as on the site header. */
+function Mark({ size }: { size: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" fill="none">
-      <circle cx="50" cy="50" r="46" stroke="#cc410b" strokeWidth="1.5" />
-      <circle cx="50" cy="50" r="30" stroke="#cc410b" strokeWidth="1.5" />
-      <circle cx="50" cy="8" r="5" fill="#cc410b" />
-      <circle cx="83" cy="65" r="4" fill="#cc410b" />
-      <circle cx="18" cy="68" r="3.5" fill="#cc410b" />
-    </svg>
+    <div
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size * 0.22,
+        background: "#2ad17f",
+        color: "#04140b",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontSize: size * 0.42,
+        fontWeight: 900,
+      }}
+    >
+      MO
+    </div>
   );
 }
 
 /**
- * One layout for every share card, in the site's light palette: eyebrow,
- * heavy uppercase title, one supporting line, and the name as a footer.
+ * One layout for every share card, in the site's navy and green: eyebrow,
+ * bold title, one supporting line, and the name as a footer.
  */
 export async function renderShareImage({
   eyebrow,
@@ -56,11 +65,11 @@ export async function renderShareImage({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "#f7f7f5",
+          background: "#0b1020",
           backgroundImage:
-            "radial-gradient(circle at 8% 0%, rgba(198,255,61,0.35), transparent 45%), radial-gradient(circle at 95% 0%, rgba(204,65,11,0.18), transparent 45%)",
+            "radial-gradient(circle at 92% 0%, rgba(42,209,127,0.28), transparent 50%), radial-gradient(circle at 0% 100%, rgba(88,101,242,0.22), transparent 50%)",
           fontFamily: "Satoshi",
-          color: "#1a1a1a",
+          color: "#eef1f8",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -73,20 +82,19 @@ export async function renderShareImage({
               fontWeight: 700,
               letterSpacing: 5,
               textTransform: "uppercase",
-              color: "#cc410b",
+              color: "#3ddc8f",
             }}
           >
-            <div style={{ width: 40, height: 2, background: "#cc410b" }} />
+            <div style={{ width: 40, height: 2, background: "#3ddc8f" }} />
             {eyebrow}
           </div>
           <div
             style={{
               marginTop: 28,
-              fontSize: title.length > 18 ? 72 : 92,
+              fontSize: title.length > 40 ? 64 : 80,
               fontWeight: 900,
-              lineHeight: 0.95,
+              lineHeight: 1.02,
               letterSpacing: -2,
-              textTransform: "uppercase",
               maxWidth: 1000,
             }}
           >
@@ -98,8 +106,8 @@ export async function renderShareImage({
               fontSize: 27,
               fontWeight: 700,
               lineHeight: 1.35,
-              color: "#6b6862",
-              maxWidth: 940,
+              color: "#a7afc4",
+              maxWidth: 960,
             }}
           >
             {subtitle}
@@ -111,16 +119,16 @@ export async function renderShareImage({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "2px solid #e4e2dd",
+            borderTop: "2px solid rgba(255,255,255,0.12)",
             paddingTop: 28,
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            <Orbit size={48} />
+            <Mark size={48} />
             <div style={{ fontSize: 28, fontWeight: 900 }}>{footer}</div>
           </div>
-          <div style={{ fontSize: 22, fontWeight: 700, color: "#6b6862" }}>
-            Full-Stack Software Engineer
+          <div style={{ fontSize: 22, fontWeight: 700, color: "#a7afc4" }}>
+            Supabase · Next.js · Stripe · Vercel
           </div>
         </div>
       </div>
