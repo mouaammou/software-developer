@@ -23,6 +23,8 @@ export type Project = {
   featured?: boolean;
   /** client work under NDA: no name, no link, no real screens */
   confidential?: boolean;
+  /** three short wins for the home page card */
+  highlights?: string[];
   cover: ProjectCover;
   /** one or two sentences: the detail page's opening line */
   summary: string;
@@ -58,6 +60,11 @@ export const projects: Project[] = [
     client: "Confidential client",
     engagement: "Freelance via Upwork",
     period: "2026 – now",
+    highlights: [
+      "Multi-step AI agents with tool use",
+      "MCP server that drives Roblox Studio",
+      "Node.js backend, Studio plugin, React app",
+    ],
     featured: true,
     confidential: true,
     summary:
@@ -93,6 +100,11 @@ export const projects: Project[] = [
     client: "Exchange Lab",
     engagement: "Client project",
     period: "2025",
+    highlights: [
+      "Three roles with role-based access",
+      "Moodle sync that automates enrolment",
+      "Real-time statistics dashboards",
+    ],
     featured: true,
     cover: {
       kind: "screenshot",
@@ -159,6 +171,11 @@ export const projects: Project[] = [
     client: "Codro",
     engagement: "Client project",
     period: "2025",
+    highlights: [
+      "Generation on the Gemini and v0 APIs",
+      "Subscription plans and automated billing",
+      "Real-time usage limits per plan",
+    ],
     featured: true,
     cover: {
       kind: "screenshot",
