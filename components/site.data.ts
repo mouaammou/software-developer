@@ -7,9 +7,7 @@
  */
 export const site = {
   name: "Mouad Ouaammou",
-  role: "Full-Stack Engineer for AI-built apps",
-  /** short version of the offer, for the header button and metadata */
-  tagline: "I fix AI-built Supabase apps and ship them to production",
+  role: "Full-Stack Software Engineer",
   location: "Paris, France",
   /** how the location reads in the hero, contact and footer */
   workMode: "Remote · Paris-based",
@@ -39,7 +37,7 @@ export const site = {
    * Kept to verifiable claims: everything here is on the page.
    */
   pitch:
-    "I take apps built with Lovable, Bolt, v0, Cursor or Replit on Supabase and Next.js from \"looks finished\" to working in production: auth, data security, payments and deployment.",
+    "I build modern web applications, scalable backends and AI-powered products.",
   lookingFor: "freelance projects and full-stack or AI engineering roles",
 } as const;
 
@@ -88,14 +86,4 @@ export const skills = [
 
 export const mailto = `mailto:${site.email}`;
 
-/**
- * Where every "book an audit" button points: the booking link once there is
- * one, otherwise an email with the subject and the questions already filled
- * in, so a founder can send it in one go.
- */
-export const auditHref =
-  site.meetingUrl ??
-  `mailto:${site.email}?subject=${encodeURIComponent("App audit")}&body=${encodeURIComponent(
-    "Hi Mouad,\n\nMy app was built with: \nIt runs on: (Supabase / Next.js / Vercel...)\nWhat's breaking: \nLink to the app: \n\nThanks!",
-  )}`;
 export const cvHref = site.cvUrl ?? "/cv";

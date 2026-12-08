@@ -24,7 +24,7 @@ const caveat = localFont({
   display: "swap",
 });
 
-const title = `${site.name}: ${site.tagline}`;
+const title = `${site.name}: ${site.role}`;
 const description = site.pitch;
 
 export const metadata: Metadata = {
@@ -36,14 +36,14 @@ export const metadata: Metadata = {
   creator: site.name,
   keywords: [
     site.name,
-    "fix Lovable app",
-    "Bolt app production",
-    "Supabase RLS audit",
-    "Supabase auth login loop",
-    "Stripe webhook Supabase",
-    "Next.js Supabase developer",
-    "AI-built app security audit",
-    "freelance Supabase developer",
+    "full-stack software engineer",
+    "freelance developer Paris",
+    "Next.js developer",
+    "Node.js developer",
+    "Supabase",
+    "AI agents",
+    "MCP server",
+    "TypeScript",
   ],
   alternates: { canonical: "/" },
   openGraph: {

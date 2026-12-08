@@ -1,48 +1,41 @@
 /**
- * How a project's cover is drawn. Most use a real screenshot inside a
- * browser frame; projects with nothing public to show have no cover.
+ * The card image: a real screenshot, or nothing when there's nothing
+ * public to show (under NDA, or the product no longer exists).
  */
 export type ProjectCover =
   | { kind: "screenshot"; src: string; url: string }
-  /** nothing public to show: under NDA, or the product is gone */
   | { kind: "none" };
 
 export type Project = {
   id: number;
   slug: string;
   title: string;
+  /** what the product does, in one short sentence: the card line */
   tagline: string;
   role: string;
-  /** who it was for; "Confidential AI startup" when under NDA */
+  /** who it was for */
   client: string;
   /** what kind of engagement it was, e.g. "Freelance" or "School project" */
   engagement: string;
   /** when, e.g. "2026 – now"; left out when not confirmed */
   period?: string;
-  /**
-   * "featured" projects get a full case-study row on the home page, in
-   * array order; "more" projects share a compact grid underneath.
-   */
-  tier: "featured" | "more";
-  /** the result in one sentence: the headline of a featured row */
-  outcome?: string;
-  /** what I owned, three short lines for a featured row */
-  owned?: string[];
   cover: ProjectCover;
-  /** brand tint behind the cover, any CSS colour */
-  tint: string;
-  /** one or two sentences for the project card */
+  /** one or two sentences: the detail page's opening line */
   summary: string;
-  /** case study: who it was for and what problem it solves */
+  /** detail page: who it was for and what problem it solves */
   context: string;
-  /** case study: what I built, as concrete bullet points */
-  highlights: string[];
+  /** detail page: what I personally did */
+  responsibilities?: string[];
+  /** detail page: what the product does */
+  features?: string[];
+  /** detail page: how it's put together, where it's worth explaining */
+  architecture?: string[];
   /**
-   * Stack shown as chips on the card. Optional — a project without it simply
-   * renders no chip row, so entries can be filled in over time.
+   * For projects with no screenshot: the system in three or four words,
+   * shown on the card in place of an image.
    */
+  flow?: string[];
   tech?: string[];
-  thumbnailImage: string;
   screenshots: { src: string; alt: string }[];
   /** live deployment, or the repository when there is no deployment */
   website: string | null;
@@ -50,30 +43,22 @@ export type Project = {
   repo?: string;
 };
 
-/** Ordered strongest first, within each tier. */
+/** Ordered strongest first: commercial and AI work leads. */
 export const projects: Project[] = [
   {
     id: 6,
-    slug: "ai-roblox-game-generator",
-    title: "AI Roblox Game Generator",
-    tagline: "AI agents that build games inside Roblox Studio",
+    slug: "builblox",
+    title: "Builblox",
+    tagline: "AI agents that turn a text prompt into a playable Roblox game.",
     role: "Full-Stack AI Engineer",
-    client: "Confidential AI startup",
+    client: "Builblox",
     engagement: "Freelance",
     period: "2026 – now",
-    tier: "featured",
-    outcome:
-      "AI agents that turn a text prompt into a Roblox game, working directly inside Roblox Studio through an MCP server I built.",
-    owned: [
-      "Multi-step agents with tool use, structured outputs and error recovery",
-      "The MCP server that lets the agents act inside Roblox Studio",
-      "Node.js backend, Studio plugin and React web app, shipped with GitHub Actions",
-    ],
     summary:
       "AI agents that generate Roblox games from a prompt, with an MCP server that lets them act directly inside Roblox Studio.",
     context:
-      "An early-stage startup whose product turns a text prompt into a playable Roblox game. I joined as a freelance engineer and work across the whole pipeline, from the AI agents to the editor: when a generation fails, I trace it from the logs to the root cause, wherever in the stack it lives. The product is under NDA, so there are no screens to show here.",
-    highlights: [
+      "Builblox is an AI product that generates Roblox games from text prompts. I joined as a freelance engineer and work across the whole pipeline, from the AI agents to the editor: when a generation fails, I trace it from the logs to the root cause, wherever in the stack it lives. The product's screens are private, so there are none to show here.",
+    responsibilities: [
       "Designed and built multi-step AI agents: LLM calls with tool use, structured outputs and error recovery",
       "Built an MCP server connecting our MCP client to Roblox Studio, so agents act directly inside the editor through a typed interface",
       "Built the Node.js backend, the Roblox Studio plugin and the React web app",
@@ -83,39 +68,41 @@ export const projects: Project[] = [
     ],
     tech: ["TypeScript", "Node.js", "React", "MCP", "LLM APIs", "GitHub Actions"],
     cover: { kind: "none" },
-    tint: "#6d5cff",
-    thumbnailImage: "/projects/project-4/background.webp",
     screenshots: [],
-    website: null,
+    architecture: [
+      "Multi-step AI agents plan and build the game: LLM calls with tool use and structured outputs",
+      "An MCP server exposes Roblox Studio to the agents as a typed set of tools",
+      "A Roblox Studio plugin applies the changes inside the editor",
+      "A Node.js backend and a React web app around the pipeline, deployed with GitHub Actions",
+    ],
+    flow: ["Prompt", "AI agents", "MCP server", "Roblox Studio"],
+    website: "https://www.builblox.com/",
   },
   {
     id: 4,
     slug: "exchange-lab-dashboard",
-    title: "Exchange Lab — Dashboard",
-    tagline: "School management system",
+    title: "Exchange Lab: School Platform",
+    tagline: "The platform an online language school runs on every day.",
     role: "Full-Stack Developer",
     client: "Exchange Lab",
     engagement: "Client project",
     period: "2025",
-    tier: "featured",
-    outcome:
-      "Replaced spreadsheets and manual enrolment with the platform an online language school now runs on every day.",
-    owned: [
-      "Requirements gathered with the school, turned into three role-based workspaces",
-      "PostgreSQL schema and real-time statistics dashboards",
-      "Moodle sync that automates enrolment and course assignment",
-    ],
     cover: {
       kind: "screenshot",
       src: "/projects/project-4/1.webp",
       url: "Operations Center · Admin",
     },
-    tint: "#2f6bff",
     summary:
       "The operations center behind an online language school: live dashboards, role-based access, attendance tooling and Moodle automation.",
     context:
       "Exchange Lab runs language classes for kids and adults across many classes and sessions. This is the internal platform admins use to run the school: teachers, students, classes, sessions and incoming leads in one place. I owned the engagement end to end, from requirements to production, and it's now used daily.",
-    highlights: [
+    responsibilities: [
+      "Owned the engagement end to end, from requirements to production",
+      "Gathered requirements with the school and turned them into three role-based workspaces",
+      "Designed the PostgreSQL schema and built the real-time statistics dashboards",
+      "Built the Moodle sync that automates enrolment and course assignment",
+    ],
+    features: [
       "Admin dashboard with live statistics on students, teachers, leads, classes and submissions, powered by Supabase",
       "Moodle API integration that automates course assignment and student registration",
       "Role-based access control and attendance tooling",
@@ -123,7 +110,6 @@ export const projects: Project[] = [
       "Submissions and leads trend charts with daily, weekly and monthly views",
     ],
     tech: ["Next.js", "Supabase", "Moodle API", "TypeScript"],
-    thumbnailImage: "/projects/project-4/background.webp",
     screenshots: [
       {
         src: "/projects/project-4/1.webp",
@@ -150,36 +136,37 @@ export const projects: Project[] = [
         alt: "Sessions table with price, start and end dates, status and actions",
       },
     ],
+    architecture: [
+      "Next.js and TypeScript front end, with role-based access for students, teachers and admins",
+      "Supabase on PostgreSQL for data, auth and real-time statistics",
+      "Moodle API integration for student registration and course assignment",
+    ],
     website: null,
   },
   {
     id: 5,
     slug: "codro-ai-theme-generator",
-    title: "Codro — AI Theme Generator",
-    tagline: "AI-powered agent for dynamic theme generation",
+    title: "Codro: AI Theme Generator",
+    tagline: "An AI agent that turns a prompt into themes and interface code.",
     role: "Full-Stack Developer",
     client: "Codro",
     engagement: "Client project",
     period: "2025",
-    tier: "featured",
-    outcome:
-      "An AI agent that turns a prompt into themes and interface code, shipped as a complete SaaS with plans, billing and usage limits.",
-    owned: [
-      "Generation pipeline on the Gemini and v0 APIs",
-      "Accounts, subscription plans and automated billing on Supabase",
-      "Real-time usage metering against each plan's limits",
-    ],
     cover: {
       kind: "screenshot",
       src: "/projects/project-5/4.webp",
       url: "codro.dev/subscribe",
     },
-    tint: "#c6ff3d",
     summary:
       "An AI agent that turns a prompt into interface code and themes, wrapped in a full SaaS: accounts, subscription plans, billing and usage limits.",
     context:
       "Codro turns a text prompt, or a screenshot, into interface code and themes. Beyond the generation itself it's a complete product: people sign up, pick a plan, pay, and are metered against their limits in real time.",
-    highlights: [
+    responsibilities: [
+      "Generation pipeline on the Gemini and v0 APIs",
+      "Accounts, subscription plans and automated billing on Supabase",
+      "Real-time usage metering against each plan's limits",
+    ],
+    features: [
       "Generation pipeline built on the v0 API and the Gemini API",
       "Secure authentication with Supabase",
       "Subscription plans with automated billing triggers",
@@ -187,7 +174,6 @@ export const projects: Project[] = [
       "Project history, so users can resume earlier generations",
     ],
     tech: ["Next.js", "Supabase", "Gemini API", "v0 API"],
-    thumbnailImage: "/projects/project-5/background.webp",
     screenshots: [
       {
         src: "/projects/project-5/1.webp",
@@ -219,59 +205,163 @@ export const projects: Project[] = [
   {
     id: 7,
     slug: "wini-ai-data-pipeline",
-    title: "Wini AI — Onboarding data pipeline",
-    tagline: "Turning customer websites into structured data for an AI product",
+    title: "Wini AI: Onboarding Pipeline",
+    tagline: "Turns each new customer's website into structured data for an AI product.",
     role: "Backend Developer",
     client: "Wini AI",
     engagement: "Startup · Backend",
     period: "2024",
-    tier: "featured",
-    outcome:
-      "Turned every new customer's website into clean, structured content the AI product could rely on, even when the sources were not reliable.",
-    owned: [
-      "Crawling pipeline on the Firecrawl API, run at each customer onboarding",
-      "Retries and fallbacks for timeouts, JavaScript-heavy pages and partial crawls",
-      "Cleaning and normalisation, so the AI features got accurate data",
-    ],
     summary:
       "The onboarding pipeline of an AI startup: each new customer's website crawled, cleaned and structured for the AI product.",
     context:
       "Wini AI built an AI product that needed to understand each customer's business from day one. I owned the step that made that possible: at onboarding, the customer's website is crawled and turned into structured content the AI features can use. Real websites are messy, so most of the work was making the pipeline hold up on sources that time out, render with JavaScript or come back half-crawled. The company has since closed, so there is no live product to link.",
-    highlights: [
+    responsibilities: [
       "Built the onboarding data-collection pipeline: each new customer's website crawled with the Firecrawl API and turned into structured content",
       "Made it reliable on unstable sources (timeouts, JavaScript-heavy pages, partial crawls) with retries and fallbacks",
       "Cleaned and normalised scraped text so the AI features received accurate data",
       "Debugged production issues from server logs, working directly with the founders",
     ],
+    architecture: [
+      "Crawl: each customer's website fetched with the Firecrawl API at onboarding",
+      "Recover: retries and fallbacks for timeouts, JavaScript-heavy pages and partial crawls",
+      "Clean: scraped text normalised into structured content for the AI features",
+    ],
+    flow: ["Website", "Crawl", "Clean", "AI product"],
     // TODO: add the backend language/framework once confirmed
     tech: ["Firecrawl API", "REST APIs", "Data pipelines"],
     cover: { kind: "none" },
-    tint: "#ff8a3d",
-    thumbnailImage: "/projects/project-4/background.webp",
     screenshots: [],
     website: null,
+  },
+  {
+    id: 1,
+    slug: "exchange-lab-landing-page",
+    title: "Exchange Lab: Website",
+    tagline: "The bilingual public website of an online language school.",
+    role: "Full-Stack Developer",
+    client: "Exchange Lab",
+    engagement: "Client project",
+    period: "2025",
+    cover: {
+      kind: "screenshot",
+      src: "/projects/project-1/1.webp",
+      url: "xchangelab.info",
+    },
+    summary:
+      "The bilingual public website of an online language school: landing, placement-test and registration pages in French and Arabic.",
+    context:
+      "Exchange Lab runs online language courses for children, adults and professionals. This is its public website, the first thing a parent or learner sees, delivered in French and Arabic so it reads naturally to both audiences.",
+    responsibilities: [
+      "Built in a two-person team; I owned page development, responsive design and UI polish",
+    ],
+    features: [
+      "Landing, placement-test and registration pages",
+      "Full French and Arabic versions, including a mirrored right-to-left layout",
+      "Responsive across phones, tablets and desktop",
+    ],
+    // TODO: add `tech` — the stack isn't named anywhere yet, so the chip row
+    // is skipped for this project until you fill it in.
+    screenshots: [
+      {
+        src: "/projects/project-1/1.webp",
+        alt: "French homepage hero: “Des cours de langues en ligne qui donnent vraiment des résultats”, with course shortcuts for English and Spanish",
+      },
+      {
+        src: "/projects/project-1/2.webp",
+        alt: "The same homepage hero in Arabic, mirrored into a right-to-left layout",
+      },
+      {
+        src: "/projects/project-1/3.webp",
+        alt: "Arabic “why Exchange Lab” section with four illustrated feature cards",
+      },
+      {
+        src: "/projects/project-1/4.webp",
+        alt: "Student testimonials section with a row of video story cards",
+      },
+      {
+        src: "/projects/project-1/5.webp",
+        alt: "Teacher recruitment section beside a circular collage of teacher portraits",
+      },
+      {
+        src: "/projects/project-1/6.webp",
+        alt: "Arabic section of four illustrated cards describing the teaching approach",
+      },
+    ],
+    website: "https://www.xchangelab.info/fr",
+  },
+  {
+    id: 3,
+    slug: "nassem-landing-page",
+    title: "Nassem",
+    tagline: "Landing page for a mobile app that pairs with a smart inhaler.",
+    role: "Front-End Developer",
+    client: "Nassem",
+    engagement: "Client project",
+    // TODO: add `period` once confirmed
+    cover: {
+      kind: "screenshot",
+      src: "/projects/project-3/1.webp",
+      url: "nassem.vercel.app",
+    },
+    summary:
+      "A Next.js landing page for Nassem, a mobile app that pairs with a smart inhaler, in French and Arabic.",
+    context:
+      "Nassem is a mobile app that connects to an inhaler to help people manage their asthma. The landing page explains the product and sends visitors to the App Store and Google Play.",
+    features: [
+      "Custom Next.js landing page: hero, features, Bluetooth pairing, team and contact sections",
+      "French and Arabic versions with right-to-left support",
+      "SEO optimisation following Next.js best practices",
+      "App Store and Google Play download calls to action",
+    ],
+    tech: ["Next.js", "SEO"],
+    screenshots: [
+      {
+        src: "/projects/project-3/1.webp",
+        alt: "French hero: “Application mobile connectée à votre inhalateur” beside a phone mockup of the app",
+      },
+      {
+        src: "/projects/project-3/2.webp",
+        alt: "The same hero in Arabic, in a right-to-left layout",
+      },
+      {
+        src: "/projects/project-3/3.webp",
+        alt: "Arabic “why choose our app” section with three feature cards",
+      },
+      {
+        src: "/projects/project-3/4.webp",
+        alt: "Bluetooth connection feature section with an illustrated inhaler screen",
+      },
+      {
+        src: "/projects/project-3/5.webp",
+        alt: "“Rencontrez notre équipe” section introducing the two co-founders",
+      },
+      {
+        src: "/projects/project-3/6.webp",
+        alt: "Contact cards for address, phone and email above the site footer",
+      },
+    ],
+    repo: "https://github.com/mouaammou/Nassem",
+    website: "https://nassem.vercel.app/",
   },
   {
     id: 2,
     slug: "ft-transcendence",
     title: "ft_transcendence",
-    tagline: "Real-time multiplayer Pong with authentication & chat",
+    tagline: "Real-time multiplayer Pong and Connect Four, with accounts and chat.",
     role: "Full-Stack Developer",
     client: "42 Paris",
     engagement: "School project · team",
     period: "2025",
-    tier: "more",
     cover: {
       kind: "screenshot",
       src: "/projects/project-2/3.webp",
       url: "transcendence",
     },
-    tint: "#14b8c4",
     summary:
       "A real-time multiplayer platform built at 42: Pong and Connect Four against remote players, with authentication, friends and chat.",
     context:
       "The final project of the 42 common core, built as a team: a full web platform around real-time games, where game state has to stay in sync between players on different machines.",
-    highlights: [
+    features: [
       "Real-time Pong and Connect Four, playable locally or against remote players",
       "Authentication, including sign-in with a 42 account",
       "Player profiles with levels and per-game statistics",
@@ -279,7 +369,6 @@ export const projects: Project[] = [
       "Containerised with Docker",
     ],
     tech: ["JavaScript", "WebSockets", "PostgreSQL", "Docker"],
-    thumbnailImage: "/projects/project-2/background.webp",
     screenshots: [
       {
         src: "/projects/project-2/1.webp",
@@ -312,120 +401,6 @@ export const projects: Project[] = [
     ],
     website: "https://github.com/mouaammou/ft_transcendence",
   },
-  {
-    id: 1,
-    slug: "exchange-lab-landing-page",
-    title: "Exchange Lab — Landing page",
-    tagline: "Bilingual website for an online language school",
-    role: "Full-Stack Developer",
-    client: "Exchange Lab",
-    engagement: "Client project",
-    period: "2025",
-    tier: "more",
-    cover: {
-      kind: "screenshot",
-      src: "/projects/project-1/1.webp",
-      url: "xchangelab.info",
-    },
-    tint: "#ff6a4d",
-    summary:
-      "The bilingual public website of an online language school: landing, placement-test and registration pages in French and Arabic.",
-    context:
-      "Exchange Lab runs online language courses for children, adults and professionals. This is its public website, the first thing a parent or learner sees, delivered in French and Arabic so it reads naturally to both audiences.",
-    highlights: [
-      "Landing, placement-test and registration pages",
-      "Full French and Arabic versions, including a mirrored right-to-left layout",
-      "Responsive across phones, tablets and desktop",
-      "Built in a two-person team; I owned page development, responsive design and UI polish",
-    ],
-    // TODO: add `tech` — the stack isn't named anywhere yet, so the chip row
-    // is skipped for this project until you fill it in.
-    thumbnailImage: "/projects/project-1/background.webp",
-    screenshots: [
-      {
-        src: "/projects/project-1/1.webp",
-        alt: "French homepage hero: “Des cours de langues en ligne qui donnent vraiment des résultats”, with course shortcuts for English and Spanish",
-      },
-      {
-        src: "/projects/project-1/2.webp",
-        alt: "The same homepage hero in Arabic, mirrored into a right-to-left layout",
-      },
-      {
-        src: "/projects/project-1/3.webp",
-        alt: "Arabic “why Exchange Lab” section with four illustrated feature cards",
-      },
-      {
-        src: "/projects/project-1/4.webp",
-        alt: "Student testimonials section with a row of video story cards",
-      },
-      {
-        src: "/projects/project-1/5.webp",
-        alt: "Teacher recruitment section beside a circular collage of teacher portraits",
-      },
-      {
-        src: "/projects/project-1/6.webp",
-        alt: "Arabic section of four illustrated cards describing the teaching approach",
-      },
-    ],
-    website: "https://www.xchangelab.info/fr",
-  },
-  {
-    id: 3,
-    slug: "nassem-landing-page",
-    title: "Nassem — Landing page",
-    tagline: "Next.js landing page for a connected-inhaler app",
-    role: "Front-End Developer",
-    client: "Nassem",
-    engagement: "Client project",
-    // TODO: add `period` once confirmed
-    tier: "more",
-    cover: {
-      kind: "screenshot",
-      src: "/projects/project-3/1.webp",
-      url: "nassem.vercel.app",
-    },
-    tint: "#3aa0ff",
-    summary:
-      "A Next.js landing page for Nassem, a mobile app that pairs with a smart inhaler, in French and Arabic.",
-    context:
-      "Nassem is a mobile app that connects to an inhaler to help people manage their asthma. The landing page explains the product and sends visitors to the App Store and Google Play.",
-    highlights: [
-      "Custom Next.js landing page: hero, features, Bluetooth pairing, team and contact sections",
-      "French and Arabic versions with right-to-left support",
-      "SEO optimisation following Next.js best practices",
-      "App Store and Google Play download calls to action",
-    ],
-    tech: ["Next.js", "SEO"],
-    thumbnailImage: "/projects/project-3/background.webp",
-    screenshots: [
-      {
-        src: "/projects/project-3/1.webp",
-        alt: "French hero: “Application mobile connectée à votre inhalateur” beside a phone mockup of the app",
-      },
-      {
-        src: "/projects/project-3/2.webp",
-        alt: "The same hero in Arabic, in a right-to-left layout",
-      },
-      {
-        src: "/projects/project-3/3.webp",
-        alt: "Arabic “why choose our app” section with three feature cards",
-      },
-      {
-        src: "/projects/project-3/4.webp",
-        alt: "Bluetooth connection feature section with an illustrated inhaler screen",
-      },
-      {
-        src: "/projects/project-3/5.webp",
-        alt: "“Rencontrez notre équipe” section introducing the two co-founders",
-      },
-      {
-        src: "/projects/project-3/6.webp",
-        alt: "Contact cards for address, phone and email above the site footer",
-      },
-    ],
-    repo: "https://github.com/mouaammou/Nassem",
-    website: "https://nassem.vercel.app/",
-  },
 ];
 
 /**
@@ -445,12 +420,31 @@ export const liveProjectCount = projects.filter(
   (p) => p.website && !isRepositoryUrl(p.website),
 ).length;
 
-export const featuredProjects = projects.filter((p) => p.tier === "featured");
-export const moreProjects = projects.filter((p) => p.tier === "more");
-
-/** Distinct clients, school work aside, for the hero. */
+/** Distinct clients, school work aside. */
 export const clientCount = new Set(
   projects
     .filter((p) => !p.engagement.startsWith("School"))
     .map((p) => p.client),
 ).size;
+
+/**
+ * Public repositories shown as compact cards under the product grid:
+ * systems work with no UI to screenshot. Descriptions match the repos.
+ */
+export const codeProjects = [
+  {
+    name: "miniORM",
+    description: "A PostgreSQL ORM written from scratch in Python: classes mapped to tables, core CRUD.",
+    tech: ["Python", "PostgreSQL"],
+  },
+  {
+    name: "WEBSERVE",
+    description: "An HTTP/1.1 server in C++ with routing, CGI and static files, testable from a real browser.",
+    tech: ["C++", "HTTP"],
+  },
+  {
+    name: "IRC_SERVER",
+    description: "An IRC server handling sockets, users, channels and the protocol's commands.",
+    tech: ["C++", "Sockets"],
+  },
+] as const;
