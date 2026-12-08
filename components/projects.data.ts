@@ -1,11 +1,11 @@
 /**
  * How a project's cover is drawn. Most use a real screenshot inside a
- * browser frame; projects with nothing public to show (under NDA, or the
- * product is gone) use an original illustration of how the system works.
+ * browser frame; projects with nothing public to show have no cover.
  */
 export type ProjectCover =
   | { kind: "screenshot"; src: string; url: string }
-  | { kind: "illustration"; name: "ai-game-agents" | "crawl-pipeline" };
+  /** nothing public to show: under NDA, or the product is gone */
+  | { kind: "none" };
 
 export type Project = {
   id: number;
@@ -72,7 +72,7 @@ export const projects: Project[] = [
     summary:
       "AI agents that generate Roblox games from a prompt, with an MCP server that lets them act directly inside Roblox Studio.",
     context:
-      "An early-stage startup whose product turns a text prompt into a playable Roblox game. I joined as a freelance engineer and work across the whole pipeline, from the AI agents to the editor: when a generation fails, I trace it from the logs to the root cause, wherever in the stack it lives. The product is under NDA, so this page shows how the system works rather than its screens.",
+      "An early-stage startup whose product turns a text prompt into a playable Roblox game. I joined as a freelance engineer and work across the whole pipeline, from the AI agents to the editor: when a generation fails, I trace it from the logs to the root cause, wherever in the stack it lives. The product is under NDA, so there are no screens to show here.",
     highlights: [
       "Designed and built multi-step AI agents: LLM calls with tool use, structured outputs and error recovery",
       "Built an MCP server connecting our MCP client to Roblox Studio, so agents act directly inside the editor through a typed interface",
@@ -82,7 +82,7 @@ export const projects: Project[] = [
       "Write design notes, progress reports and technical recommendations for the founders",
     ],
     tech: ["TypeScript", "Node.js", "React", "MCP", "LLM APIs", "GitHub Actions"],
-    cover: { kind: "illustration", name: "ai-game-agents" },
+    cover: { kind: "none" },
     tint: "#6d5cff",
     thumbnailImage: "/projects/project-4/background.webp",
     screenshots: [],
@@ -245,7 +245,7 @@ export const projects: Project[] = [
     ],
     // TODO: add the backend language/framework once confirmed
     tech: ["Firecrawl API", "REST APIs", "Data pipelines"],
-    cover: { kind: "illustration", name: "crawl-pipeline" },
+    cover: { kind: "none" },
     tint: "#ff8a3d",
     thumbnailImage: "/projects/project-4/background.webp",
     screenshots: [],

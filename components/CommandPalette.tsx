@@ -20,13 +20,11 @@ import {
   GraduationCap,
   Hash,
   Mail,
-  Moon,
   Search,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import { site, mailto, cvHref } from "./site.data";
 import { projects } from "./projects.data";
-import { toggleTheme } from "@/lib/theme";
 
 /** Fired by the nav button; the shortcut is handled here. */
 export const OPEN_PALETTE_EVENT = "open-command-palette";
@@ -43,16 +41,18 @@ type Command = {
 };
 
 const sections = [
-  { id: "work", label: "Work" },
-  { id: "experience", label: "Experience" },
-  { id: "services", label: "Services & how I work" },
-  { id: "open-source", label: "Open source" },
-  { id: "contact", label: "Contact" },
+  { id: "problems", label: "Common problems" },
+  { id: "security", label: "Is your data exposed?" },
+  { id: "process", label: "How it works" },
+  { id: "audit", label: "The audit" },
+  { id: "proof", label: "Proof" },
+  { id: "faq", label: "FAQ" },
+  { id: "contact", label: "Book an audit" },
 ];
 
 /**
  * ⌘K / Ctrl+K palette: jump to a section or case study, or copy the email,
- * switch theme, open the CV. Built on <dialog>, which supplies the focus
+ * open the CV. Built on <dialog>, which supplies the focus
  * trap, Escape handling and top-layer stacking; the list follows the ARIA
  * combobox + listbox pattern so the active option is announced.
  */
@@ -156,14 +156,6 @@ export default function CommandPalette() {
         icon: FileText,
         keywords: "resume pdf download",
         run: () => router.push(cvHref),
-      },
-      {
-        id: "theme",
-        group: "Actions",
-        label: "Toggle dark / light theme",
-        icon: Moon,
-        keywords: "dark light mode appearance",
-        run: toggleTheme,
       },
       {
         id: "email",

@@ -3,36 +3,29 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { site } from "@/components/site.data";
-import { themeScript } from "@/lib/theme-script";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CommandPalette from "@/components/CommandPalette";
 
-const satoshi = localFont({
+/** Body and headings. Variable weight; SIL Open Font License. */
+const figtree = localFont({
   src: [
-    { path: "./fonts/satoshi/Satoshi-Light.woff2", weight: "300" },
-    { path: "./fonts/satoshi/Satoshi-Regular.woff2", weight: "400" },
-    { path: "./fonts/satoshi/Satoshi-Medium.woff2", weight: "500" },
-    { path: "./fonts/satoshi/Satoshi-Bold.woff2", weight: "700" },
-    { path: "./fonts/satoshi/Satoshi-Black.woff2", weight: "900" },
+    { path: "./fonts/figtree/Figtree-Variable.woff2", weight: "300 900", style: "normal" },
+    { path: "./fonts/figtree/Figtree-Variable-Italic.woff2", weight: "300 900", style: "italic" },
   ],
-  variable: "--font-satoshi",
+  variable: "--font-figtree",
   display: "swap",
 });
 
-/** Headings. Self-hosted from Fontshare (ITF Free Font License). */
-const clash = localFont({
-  src: [
-    { path: "./fonts/clash-display/ClashDisplay-Medium.woff2", weight: "500" },
-    { path: "./fonts/clash-display/ClashDisplay-Semibold.woff2", weight: "600" },
-    { path: "./fonts/clash-display/ClashDisplay-Bold.woff2", weight: "700" },
-  ],
-  variable: "--font-clash",
+/** The handwritten accent. SIL Open Font License. */
+const caveat = localFont({
+  src: [{ path: "./fonts/caveat/Caveat-SemiBold.woff2", weight: "600" }],
+  variable: "--font-caveat",
   display: "swap",
 });
 
-const title = `${site.name} — ${site.role}`;
-const description = `${site.pitch} Open to ${site.lookingFor}.`;
+const title = `${site.name}: ${site.tagline}`;
+const description = site.pitch;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -43,15 +36,14 @@ export const metadata: Metadata = {
   creator: site.name,
   keywords: [
     site.name,
-    "full-stack developer",
-    "AI engineer",
-    "freelance",
-    "AI agents",
-    "MCP",
-    "Next.js",
-    "Node.js",
-    "42 Paris",
-    "Paris",
+    "fix Lovable app",
+    "Bolt app production",
+    "Supabase RLS audit",
+    "Supabase auth login loop",
+    "Stripe webhook Supabase",
+    "Next.js Supabase developer",
+    "AI-built app security audit",
+    "freelance Supabase developer",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -67,23 +59,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // dark is the default theme; lib/theme.ts updates this if a visitor
-  // switches to light
-  themeColor: "#0b0a09",
+  // the hero is navy, so the browser bar matches it
+  themeColor: "#0b1020",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // the theme script sets class="dark" before hydration, which React would
-    // otherwise report as a mismatch on this one element
     <html
       lang="en"
-      className={`dark h-full antialiased ${satoshi.variable} ${clash.variable}`}
-      suppressHydrationWarning
+      className={`h-full antialiased ${figtree.variable} ${caveat.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body className="min-h-full flex flex-col overflow-x-hidden bg-bg text-ink">
         <a
           href="#main"

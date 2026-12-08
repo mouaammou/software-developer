@@ -7,9 +7,9 @@ export const contentType = ogContentType;
 
 export default function Image() {
   return renderShareImage({
-    eyebrow: "Portfolio",
-    title: "AI agents and full-stack products, shipped end to end",
-    subtitle: `${site.role} · ${site.workMode}. AI agents with an MCP server, a school platform used daily, an AI SaaS with billing.`,
+    eyebrow: "For apps built with Lovable, Bolt, v0, Cursor or Replit",
+    title: "Your AI-built app looks finished. I make it work in production.",
+    subtitle: "Supabase auth, row-level security, Stripe webhooks and deployment: audited, fixed and shipped.",
     footer: site.name,
   });
 }

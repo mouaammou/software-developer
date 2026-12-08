@@ -1,55 +1,71 @@
 import Link from "next/link";
-import { ArrowUp, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
-import OrbitMark from "./OrbitMark";
-import { site, mailto } from "./site.data";
+import { site, mailto, cvHref } from "./site.data";
 
-const socials = [
-  { href: site.github, icon: GithubIcon, label: "GitHub" },
-  { href: site.linkedin, icon: LinkedinIcon, label: "LinkedIn" },
-  { href: mailto, icon: Mail, label: "Email" },
+const links = [
+  { href: "/#process", label: "How it works" },
+  { href: "/#proof", label: "Proof" },
+  { href: "/#faq", label: "FAQ" },
+  { href: cvHref, label: "CV" },
+  { href: "/education", label: "Education" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line px-6 py-10 print:hidden">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
-          <OrbitMark className="h-8 w-8 text-accent" />
-          <div>
-            <p className="text-base font-bold tracking-tight text-ink">
-              {site.name}
-            </p>
-            <p className="mt-1 text-sm text-muted-dim">
-              © {new Date().getFullYear()} · {site.workMode}
-            </p>
-          </div>
+    <footer className="border-t border-line bg-bg-elevated print:hidden">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[1.4fr_1fr_auto]">
+        <div>
+          <p className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-ink">
+            <span
+              aria-hidden="true"
+              className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-sm font-extrabold text-on-brand"
+            >
+              MO
+            </span>
+            {site.name}
+          </p>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+            {site.tagline}. {site.workMode}.
+          </p>
+          <a
+            href={mailto}
+            className="mt-4 inline-block text-sm font-semibold text-ink underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent"
+          >
+            {site.email}
+          </a>
         </div>
 
-        <div className="flex items-center gap-3">
-          {socials.map(({ href, icon: Icon, label }) => (
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
+          {links.map(({ href, label }) => (
+            <li key={label}>
+              <Link href={href} className="text-muted transition-colors hover:text-ink">
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-start gap-2">
+          {[
+            { href: site.github, icon: GithubIcon, label: "GitHub" },
+            { href: site.linkedin, icon: LinkedinIcon, label: "LinkedIn" },
+          ].map(({ href, icon: Icon, label }) => (
             <a
               key={label}
               href={href}
-              {...(href.startsWith("http")
-                ? { target: "_blank", rel: "noreferrer" }
-                : {})}
+              target="_blank"
+              rel="noreferrer"
               aria-label={label}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-accent hover:bg-accent hover:text-on-accent"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-line text-muted transition-colors hover:border-ink hover:text-ink"
             >
-              <Icon size={15} />
+              <Icon size={17} />
             </a>
           ))}
         </div>
-
-        <Link
-          href="/#top"
-          className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors duration-200 hover:text-accent"
-        >
-          Back to top
-          <ArrowUp size={13} strokeWidth={2} />
-        </Link>
       </div>
+      <p className="border-t border-line px-6 py-5 text-center text-xs text-muted-dim">
+        © {new Date().getFullYear()} {site.name}
+      </p>
     </footer>
   );
 }
