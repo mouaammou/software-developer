@@ -53,7 +53,8 @@ export default function Hero() {
           </div>
 
           <p className="mt-6 text-sm leading-relaxed text-muted-dim">
-            Now building AI agents at <span className="text-muted">Builblox</span>.
+            Now building AI agents for a{" "}
+            <span className="text-muted">confidential AI startup</span>.
             Before that: <span className="text-muted">Exchange Lab</span>,{" "}
             <span className="text-muted">Codro</span>,{" "}
             <span className="text-muted">Wini AI</span>.

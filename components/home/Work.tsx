@@ -2,11 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "../BrandIcons";
-import { codeProjects, isRepositoryUrl, projects, type Project } from "../projects.data";
+import { codeProjects, featuredProjects, isRepositoryUrl, type Project } from "../projects.data";
 import { site } from "../site.data";
 
 /**
- * Every project on one page, screenshot first. Cards carry only what
+ * Three projects and three repositories, screenshot first. Cards carry only what
  * helps someone decide to click: what it is, one line, the stack and the
  * links. The depth lives on each project's page.
  */
@@ -23,12 +23,12 @@ export default function Work() {
           Selected work
         </h2>
         <p className="text-sm text-muted">
-          {projects.length} projects · {codeProjects.length} open-source builds
+          Client work and open source
         </p>
       </div>
 
       <ul className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
-        {projects.map((project, i) => (
+        {featuredProjects.map((project, i) => (
           <li key={project.slug}>
             <ProjectCard project={project} priority={i < 2} />
           </li>
@@ -36,7 +36,7 @@ export default function Work() {
         <li>
           <h3 className="text-xl font-semibold tracking-tight text-ink">Open source</h3>
           <p className="mt-1.5 mb-5 text-base text-muted">
-            Systems work in the open, with no UI to screenshot.
+            Systems and infrastructure, in the open.
           </p>
           <ul className="grid gap-3">
             {codeProjects.map((repo) => (
@@ -81,7 +81,11 @@ function ProjectCard({ project, priority }: { project: Project; priority: boolea
   const external = project.website;
   const repo = project.repo && project.repo !== project.website ? project.repo : null;
   // the client line only adds something when it isn't the project's own name
-  const by = project.title.startsWith(project.client) ? null : project.client;
+  const by = project.confidential
+    ? project.engagement
+    : project.title.startsWith(project.client)
+      ? null
+      : project.client;
 
   return (
     <article className="group">
@@ -101,6 +105,8 @@ function ProjectCard({ project, priority }: { project: Project; priority: boolea
             sizes="(min-width: 1152px) 540px, (min-width: 768px) 46vw, 92vw"
             className="object-cover object-left-top transition-transform duration-500 ease-out group-hover:scale-[1.025] motion-reduce:transform-none"
           />
+        ) : project.confidential ? (
+          <AgentCover />
         ) : (
           <FlowCover project={project} />
         )}
@@ -196,6 +202,59 @@ function FlowCover({ project }: { project: Project }) {
             ))}
           </ol>
         )}
+      </div>
+    </div>
+  );
+}
+
+/** what the agent session shows, step by step */
+const agentSteps = [
+  { label: "Planning the level", done: true },
+  { label: "Placing parts in Roblox Studio", done: true },
+  { label: "Adding game scripts", done: true },
+  { label: "Playtesting", done: false },
+];
+
+/**
+ * Confidential client: no real screens. An interface-style illustration of
+ * what the product does (a prompt in, an agent working inside the game
+ * editor), labelled as an illustration so it can't pass for the product.
+ */
+function AgentCover() {
+  return (
+    <div className="on-dark absolute inset-0 flex flex-col p-5 sm:p-7">
+      <div className="flex items-center justify-between gap-3">
+        <span className="rounded-md bg-white/8 px-2 py-0.5 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-muted">
+          Confidential · illustration
+        </span>
+        <span className="flex gap-1.5" aria-hidden="true">
+          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+        </span>
+      </div>
+
+      <div className="mt-auto space-y-3">
+        <p className="w-fit max-w-[85%] rounded-2xl rounded-bl-md bg-white px-4 py-2.5 text-sm font-medium text-[#0c1329] sm:text-base">
+          &ldquo;Make an obby with lava and checkpoints&rdquo;
+        </p>
+        <ul className="w-full max-w-sm space-y-1.5 rounded-2xl bg-white/6 p-4 font-mono text-xs ring-1 ring-white/10 sm:text-[0.8rem]">
+          {agentSteps.map(({ label, done }) => (
+            <li key={label} className="flex items-center gap-2.5 text-ink">
+              <span
+                aria-hidden="true"
+                className={
+                  done
+                    ? "flex h-4 w-4 items-center justify-center rounded-full bg-brand text-[0.6rem] font-bold text-on-brand"
+                    : "h-4 w-4 animate-pulse rounded-full ring-2 ring-accent motion-reduce:animate-none"
+                }
+              >
+                {done ? "✓" : ""}
+              </span>
+              {label}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

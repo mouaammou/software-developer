@@ -19,6 +19,10 @@ export type Project = {
   engagement: string;
   /** when, e.g. "2026 – now"; left out when not confirmed */
   period?: string;
+  /** shown on the home page; the rest keep their own pages */
+  featured?: boolean;
+  /** client work under NDA: no name, no link, no real screens */
+  confidential?: boolean;
   cover: ProjectCover;
   /** one or two sentences: the detail page's opening line */
   summary: string;
@@ -47,17 +51,19 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 6,
-    slug: "builblox",
-    title: "Builblox",
+    slug: "ai-game-generator",
+    title: "AI Game Generator for Roblox",
     tagline: "AI agents that turn a text prompt into a playable Roblox game.",
     role: "Full-Stack AI Engineer",
-    client: "Builblox",
-    engagement: "Freelance",
+    client: "Confidential client",
+    engagement: "Freelance via Upwork",
     period: "2026 – now",
+    featured: true,
+    confidential: true,
     summary:
       "AI agents that generate Roblox games from a prompt, with an MCP server that lets them act directly inside Roblox Studio.",
     context:
-      "Builblox is an AI product that generates Roblox games from text prompts. I joined as a freelance engineer and work across the whole pipeline, from the AI agents to the editor: when a generation fails, I trace it from the logs to the root cause, wherever in the stack it lives. The product's screens are private, so there are none to show here.",
+      "A confidential AI product that generates Roblox games from text prompts. I joined through Upwork as a freelance engineer and work across the whole pipeline, from the AI agents to the editor: when a generation fails, I trace it from the logs to the root cause, wherever in the stack it lives. The client is under NDA, so the product and its screens stay private.",
     responsibilities: [
       "Designed and built multi-step AI agents: LLM calls with tool use, structured outputs and error recovery",
       "Built an MCP server connecting our MCP client to Roblox Studio, so agents act directly inside the editor through a typed interface",
@@ -76,7 +82,7 @@ export const projects: Project[] = [
       "A Node.js backend and a React web app around the pipeline, deployed with GitHub Actions",
     ],
     flow: ["Prompt", "AI agents", "MCP server", "Roblox Studio"],
-    website: "https://www.builblox.com/",
+    website: null,
   },
   {
     id: 4,
@@ -87,6 +93,7 @@ export const projects: Project[] = [
     client: "Exchange Lab",
     engagement: "Client project",
     period: "2025",
+    featured: true,
     cover: {
       kind: "screenshot",
       src: "/projects/project-4/1.webp",
@@ -152,6 +159,7 @@ export const projects: Project[] = [
     client: "Codro",
     engagement: "Client project",
     period: "2025",
+    featured: true,
     cover: {
       kind: "screenshot",
       src: "/projects/project-5/4.webp",
@@ -433,18 +441,20 @@ export const clientCount = new Set(
  */
 export const codeProjects = [
   {
-    name: "miniORM",
-    description: "A PostgreSQL ORM written from scratch in Python: classes mapped to tables, core CRUD.",
-    tech: ["Python", "PostgreSQL"],
-  },
-  {
     name: "WEBSERVE",
-    description: "An HTTP/1.1 server in C++ with routing, CGI and static files, testable from a real browser.",
-    tech: ["C++", "HTTP"],
+    description: "A non-blocking HTTP/1.1 server in C++ with routing, CGI and static files, testable from a real browser.",
+    tech: ["C++", "HTTP", "Sockets"],
   },
   {
-    name: "IRC_SERVER",
-    description: "An IRC server handling sockets, users, channels and the protocol's commands.",
-    tech: ["C++", "Sockets"],
+    name: "inception",
+    description: "NGINX (TLS only), WordPress and MariaDB as isolated containers on a dedicated Docker network.",
+    tech: ["Docker", "Docker Compose", "NGINX", "MariaDB"],
+  },
+  {
+    name: "ft_transcendence",
+    description: "Real-time multiplayer Pong and Connect Four with accounts, friends and live chat. Team project.",
+    tech: ["JavaScript", "WebSockets", "PostgreSQL", "Docker"],
   },
 ] as const;
+
+export const featuredProjects = projects.filter((p) => p.featured);
